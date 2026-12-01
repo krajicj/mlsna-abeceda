@@ -342,6 +342,32 @@ medvídek–zajíček–kočička. Pytlík dá obojí: rovný podíl i pestré p
    hvězdičky – zase počítání).
    Regál má **šest míst ve dvou řadách** a zůstává stejně velký, i když je katalog kratší –
    police se postupně zaplní, jak budou věci přibývat.
+3b. **Obchůdek má oddělení** (návrh z 1. 12. 2026, STEP-32, čeká na schválení). Šest míst
+   zaplnil STEP-18 a dcera má všechno koupené, takže nakupování nemá kam růst. Nad regálem visí
+   **čtyři cedule s obrázkem**: ovoce (jahoda), zvířátka (medvídek), hračky do kuchyně (rádio)
+   a dobroty (dortík). Každá cedule je jedno oddělení se **svým regálem o šesti místech**;
+   oddělení = druh zboží z katalogu, takže nová věc má jasné místo a nic se nepřerovnává.
+   - Klepnutí na ceduli přepne regál a vypravěč řekne, kde jsme („Tady jsou zvířátka.“). Cedule
+     se nečtou, mluví obrázek a hlas (pravidlo 1).
+   - **Hvězdička na ceduli** = v tom oddělení je něco, na co dcera právě má. Zboží, na které
+     nemá, hvězdičku nedává – hvězdička znamená „tady si můžeš koupit“, ne „tady je novinka“.
+   - Obchůdek se otevře v prvním oddělení, kde je co koupit (nejdřív to, na co má, pak cokoli
+     nekoupeného); když je všechno koupené, v ovoci. Vybrané oddělení se nikam neukládá.
+   - Ceny zůstávají **nejvýš pět hvězdiček** („Chybí ti N hvězdiček“ existuje pětkrát).
+3c. **Druhá várka zboží** (návrh z 1. 12. 2026, **obsah schvaluje autor**, kroky STEP-33 až 35).
+   Věci, které na dceru „čekají“, po odděleních:
+
+   | oddělení | věc | cena | co udělá ve hře |
+   |---|---|---|---|
+   | zvířátka | liška, ježek, sovička, prasátko | 5 ★ každé | chodí k pultu; každé má svůj pozdrav a „mňam“ (zvuk, nemluví – kap. 6) |
+   | ovoce | hrušky, mandarinky | 3 ★ každé | další ovoce do misky a k počítání |
+   | hračky do kuchyně | pejsek, akvárium s rybičkou | 5 ★ každá | pejsek spí na podlaze a na klepnutí štěkne a zavrtí ocáskem; rybička v dvířkách linky probublá |
+   | dobroty | koktejl (STEP-19, už v roadmapě) | 5 ★ | čtvrtý výrobek |
+
+   Dohromady osm nových věcí za 36 ★ (s koktejlem devět za 41 ★), tedy zhruba čtyři sezení
+   po deseti objednávkách. Zvířátka jsou ta, která tabulka v kap. 6 slibuje od začátku. Ovoce
+   musí mít **ženský rod**: počítací věty berou číslovky z jediné ženské řady („dvě hrušky“);
+   banán nebo jablko by potřebovaly vlastní řadu číslovek. Náhradníci: švestky, meruňky.
 3a. **Věci do kuchyně jsou živé** (rozhodnutí autora, srpen 2026). Nábytek a textil na zeď se
    zrušil (okno, záclony, kytka): na jevišti 1024 × 768 pro ně není volná stěna, která by se
    nepotkala s bublinou, pilulkami nad dortem nebo policemi, a mrtvá dekorace stejně nic
