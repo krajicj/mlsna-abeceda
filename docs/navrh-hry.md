@@ -286,7 +286,7 @@ Chyba nikdy nezastaví hru a nikdy nezní jako výtka.
   | U – ucho | V – vlak | Z – zebra | |
 
 - **Čísla:** 1–10; nula a více až s Č5.
-- **Ovoce:** jahody, borůvky, třešně (start); banán, jablko, hruška, malina, hrozny (obchůdek).
+- **Ovoce:** jahody, borůvky, třešně (start); malina, hruška, mandarinka (obchůdek; další jen ženského rodu, kvůli číslovkám).
 - **Čeština v hláškách:** objednávky v celých větách se správnými tvary („jedna jahoda, dvě
   jahody, pět jahod“), počítání nahlas generickou řadou
   „jedna, dva, tři…“. Každá kombinace (číslo × věc) je samostatný klip, nic se nelepí.
@@ -314,7 +314,7 @@ Objednávku říká **vypravěč** (jeden hlas pro všechny pokyny); zvířátko
 
 | Start | Z obchůdku | VIP (vzácně, náhodně) |
 |---|---|---|
-| medvídek, zajíček, kočička | žabka, liška, ježek, sova, prasátko | král/královna (velká objednávka, 3 ★), dráček (chce „ohnivou“ polevu) |
+| medvídek, zajíček, kočička | žabka, liška, ježek, sovička, prasátko | král/královna (velká objednávka, 3 ★), dráček (chce „ohnivou“ polevu) |
 
 Vracející se zákazník občas řekne něco osobního („Minule to bylo výborné!“).
 Zákazníci jsou **jen zvířátka** (žádné figurky rodiny); rodina se do hry dostává jen
@@ -374,6 +374,8 @@ medvídek–zajíček–kočička. Pytlík dá obojí: rovný podíl i pestré p
    nepřidá. Co se koupí, na to se dá **klepnout a ono to odpoví**:
    - **Kočička** leží vpravo dole na podlaze; klepnutí → protáhne se a **zamňouká**.
    - **Rádio** je vestavěné do linky **místo jedněch dvířek**; klepnutí → **zahraje pár tónů**.
+   - **Pejsek** (STEP-35) spí na podlaze vedle kočičky; klepnutí → **štěkne** a zavrtí se.
+   - **Akvárium** (STEP-35) stojí v dalších dvířkách linky; klepnutí → **zabublá** a zakolébá se.
    Zvířátko za pultem ani objednávka se tím nepřeruší: jsou to hračky na okraji scény, nedají
    se pokazit a nikam nevedou (pravidlo 2).
 4. **Překvapení (bez podmínky):** zhruba každá 6.–10. objednávka – zákazník přinese kytku,

@@ -49,10 +49,10 @@ M0 kostra → M1 první objednávka → M2 smyčka  ──► hratelné minimum,
 | STEP-29 | Slovo bez vzoru, diakritika ze jména, jméno jako milník (P4) | M6 | 28, 24 | — |
 | STEP-30 | Lísteček (P5) | M6 | 29 | — |
 | STEP-31 | Album (vědomě až úplně nakonec, viz poznámka) | M3 | 13 | — |
-| STEP-32 | [Obchůdek: oddělení s cedulemi](steps/STEP-32-shop-departments.md) | M3 | 16, 18 | proposed |
-| STEP-33 | Noví zákazníci z obchůdku: liška, ježek, sovička, prasátko (návrh, obsah schvaluje autor) | M3 | 32 | — |
-| STEP-34 | Nové ovoce: hrušky a mandarinky (návrh, obsah schvaluje autor) | M3 | 32 | — |
-| STEP-35 | Hračky do kuchyně II: pejsek a akvárium s rybičkou (návrh, obsah schvaluje autor) | M3 | 32 | — |
+| STEP-32 | [Obchůdek: oddělení s cedulemi](steps/STEP-32-shop-departments.md) | M3 | 16, 18 | done (bez hlasů) |
+| STEP-33 | [Noví zákazníci z obchůdku: liška, ježek, sovička, prasátko](steps/STEP-33-new-customers.md) | M3 | 32 | done (bez hlasů) |
+| STEP-34 | [Nové ovoce: hrušky a mandarinky](steps/STEP-34-new-fruit.md) | M3 | 32 | done (bez hlasů) |
+| STEP-35 | [Hračky do kuchyně II: pejsek a akvárium s rybičkou](steps/STEP-35-kitchen-toys.md) | M3 | 32 | done (bez hlasů) |
 
 ## Poznámky
 
@@ -396,7 +396,7 @@ M0 kostra → M1 první objednávka → M2 smyčka  ──► hratelné minimum,
   `build`, `check`) – pravidlo 9 v CLAUDE.md počítá s tím, že klíč leží mimo repozitář. Přesunout do
   `~/.config/mlsna-abeceda/` a nechat symlink.
 
-- **Rozšíření obchůdku (1. 12. 2026, návrh čeká na schválení).** Dcera má všechno koupené
+- **Rozšíření obchůdku (1. 12. 2026, schváleno autorem téhož dne: „1a 2a 3a 4a“ = čtyři oddělení, hvězdička jen u dostupného, ceny ≤ 5 ★, zboží a hlášky tak, jak jsou navržené).** Dcera má všechno koupené
   a nakupování ji baví nejvíc, takže obchůdek dostane místo a nové zboží:
   - **STEP-32 dělá místo:** čtyři oddělení podle druhu zboží, každé se šesti místy (návrh kap. 7
     bod 3b). Rozšíření regálu, které autor po STEP-18 přidělil STEP-19 (koktejl), tím přechází
@@ -408,6 +408,10 @@ M0 kostra → M1 první objednávka → M2 smyčka  ──► hratelné minimum,
     80 nových hlášek, 2 075 znaků. Z toho oddělení 4 / 84, zákazníci 8 / 254, ovoce
     64 / 1 618 (30 počítacích na druh + 2 obchodní) a hračky 4 / 119. `sfx --dry-run`: 10 nových
     efektů (pozdrav a „mňam“ ×4 zvířátka, štěknutí, bublání). Koktejl (STEP-19) v tom není.
+  - **Schválení plánů STEP-33 až 35 a pokyn ke stavbě (1. 12. 2026, autor v chatu doslova):**
+    „U te mlsne abeceny pak hned spust implementaci i bez schvaleni planu a i vygeneruj ty hlasy.
+    Dovoluji to“. Plány STEP-33 až 35 jsou tím schválené autorem, staví se hned po STEP-32
+    a hlasy se generují (po `voice --dry-run`). Commit a nasazení dělá autor po prohlídce.
   - **Čísla STEP-32 a dál**: 31 je poslední obsazené (album), nové kroky jdou za něj a nic se
     nepřečíslovává.
 

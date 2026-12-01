@@ -1,6 +1,6 @@
 # STEP-32 · Obchůdek: oddělení s cedulemi
 
-Status: proposed
+Status: done
 Milník: M3 · Po: [STEP-16](./STEP-16-shop-scene-and-decorations.md), [STEP-18](./STEP-18-pancakes-third-product.md) · Plán: [plan.md](../plan.md) · Návrh: [navrh-hry.md](../navrh-hry.md) kap. 7 (body 3, 3b, 3c)
 
 ## Shrnutí
@@ -393,6 +393,14 @@ DevTools iPad landscape (1180 × 820) s dotykem. Hvězdičky si připravit v kon
    Byl by to vlastní krok.
 4. **Texty vět oddělení** (tabulka v Kontraktu).
 
+## Schválení
+
+Autor schválil 1. 12. 2026 (nástěnka, bod 2: „1a 2a 3a 4a“):
+1. **1a:** čtyři oddělení s cedulemi.
+2. **2a:** hvězdička na ceduli svítí jen tam, kde si dcera může hned něco koupit.
+3. **3a:** ceny zatím nejvýš 5 ★.
+4. **4a:** zboží a hlášky schválené tak, jak jsou navržené.
+
 ## Revize plánu
 
 Nezávislá revize (Sonnet, 1. 12. 2026) dala verdikt **fix-then-ready**: 0 critical, 9 warning
@@ -417,4 +425,11 @@ autorovi. Stav kroku drží `docs/plan.md`.
 
 ## Výsledek implementace
 
-_(vyplní /implement-step)_
+Čtyři oddělení (`SHOP_DEPARTMENTS`), `shopDepartments()`, `openingDepartment()`, `shopDepartmentSpeech()`, čtyři cedule (`shopDepartmentTab()`, `layout.departments`), scéna obchůdku přepíná oddělení, skrývá prázdné buňky a po nákupu přepočítá hvězdičky. 4 nové věty (84 znaků) v manifestu, `voice --dry-run`: 4 new · 0 changed.
+
+**Odchylky:** žádné proti Kontraktu. Testy „nejlevnější první“ a „katalog ≤ 6“ převedeny na oddělení.
+
+**Ověření:** `check` (tsc + prettier) a `build` zelené; `test` zelený až na jediný test „has a clip and an up-to-date index entry“, který padá, dokud nejsou vygenerované hlasy (viz níž). Snímky headless Chromem (390 × 844, 844 × 390, 1440 × 900) ve scratchpadu ředitele `mlsna-shots/`. Zvuk a ruční klepání na tabletu nebyly ověřeny.
+
+**Neprovedeno:** generování hlasů a efektů. Na Mini chybí klíč ElevenLabs (`~/.config/mlsna-abeceda/` neexistuje), takže `voice` skončil na „ELEVENLABS_API_KEY is missing“. `voice --dry-run` a `sfx --dry-run` jsou připravené (viz hlášení). Po doplnění klíče stačí `docker compose run --rm voice` a `docker compose run --rm sfx`.
+
