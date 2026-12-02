@@ -43,6 +43,22 @@
       "bytes": 8613,
       "loudness": -22
     },
+    "customer.fox.hello": {
+      "hash": "f7222c3720e6e81e",
+      "prompt": "short sharp cartoon fox yip, single bark, clean, no words",
+      "durationSeconds": 0.9,
+      "promptInfluence": 0.3,
+      "bytes": 7568,
+      "loudness": -22
+    },
+    "customer.fox.yum": {
+      "hash": "ea8eab33fe5c0f5a",
+      "prompt": "happy cartoon fox contented whimper, short, clean, no words",
+      "durationSeconds": 1,
+      "promptInfluence": 0.3,
+      "bytes": 8613,
+      "loudness": -22
+    },
     "customer.frog.hello": {
       "hash": "cf18d0eca5280847",
       "prompt": "short friendly cartoon frog croak, single ribbit, clean, no music",
@@ -54,6 +70,54 @@
     "customer.frog.yum": {
       "hash": "1f6fa559bc6edd2a",
       "prompt": "happy cartoon frog gulp and short croak, satisfied, clean, no music",
+      "durationSeconds": 1,
+      "promptInfluence": 0.3,
+      "bytes": 8613,
+      "loudness": -22
+    },
+    "customer.hedgehog.hello": {
+      "hash": "900f042f46fc2563",
+      "prompt": "short cartoon hedgehog snuffle and snort, clean, no words",
+      "durationSeconds": 0.9,
+      "promptInfluence": 0.3,
+      "bytes": 7568,
+      "loudness": -22
+    },
+    "customer.hedgehog.yum": {
+      "hash": "d6a583d8bdb9a3b3",
+      "prompt": "happy cartoon hedgehog contented grumble, short, clean, no words",
+      "durationSeconds": 1,
+      "promptInfluence": 0.3,
+      "bytes": 8613,
+      "loudness": -22
+    },
+    "customer.owl.hello": {
+      "hash": "7d32072e5e4b06dd",
+      "prompt": "soft cartoon owl hoot, single, clean, no words",
+      "durationSeconds": 0.9,
+      "promptInfluence": 0.3,
+      "bytes": 7568,
+      "loudness": -22
+    },
+    "customer.owl.yum": {
+      "hash": "ceb37e0baa7b3632",
+      "prompt": "happy cartoon owl soft contented hoot, short, clean, no words",
+      "durationSeconds": 1,
+      "promptInfluence": 0.3,
+      "bytes": 8613,
+      "loudness": -22
+    },
+    "customer.pig.hello": {
+      "hash": "2cd7112066b38a58",
+      "prompt": "short cartoon piglet oink, clean, no words",
+      "durationSeconds": 0.9,
+      "promptInfluence": 0.3,
+      "bytes": 7568,
+      "loudness": -22
+    },
+    "customer.pig.yum": {
+      "hash": "69f8b868204f78d0",
+      "prompt": "happy cartoon piglet contented grunting, short, clean, no words",
       "durationSeconds": 1,
       "promptInfluence": 0.3,
       "bytes": 8613,
@@ -73,6 +137,22 @@
       "durationSeconds": 1,
       "promptInfluence": 0.3,
       "bytes": 8613,
+      "loudness": -22
+    },
+    "decor.aquarium.bubble": {
+      "hash": "5140b0c34e1c8e53",
+      "prompt": "gentle water bubbling in a small aquarium, soft, clean, no music",
+      "durationSeconds": 1.5,
+      "promptInfluence": 0.3,
+      "bytes": 12374,
+      "loudness": -22
+    },
+    "decor.dog.bark": {
+      "hash": "091de5c6e5e23736",
+      "prompt": "short happy cartoon dog bark, single woof, clean, no music",
+      "durationSeconds": 0.8,
+      "promptInfluence": 0.3,
+      "bytes": 6941,
       "loudness": -22
     },
     "decor.radio.tune": {

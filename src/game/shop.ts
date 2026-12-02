@@ -7,7 +7,14 @@
  * Nothing here works out a balance of its own: `stars.ts` owns that arithmetic, and every purchase
  * goes through `withPurchase()`, which is also what decides that a thing cannot be bought twice.
  */
-import { SHOP_ITEMS, shopItem, type DecorationId, type ShopItem } from '../data/shop';
+import {
+  SHOP_DEPARTMENTS,
+  SHOP_ITEMS,
+  shopItem,
+  type DecorationId,
+  type ShopItem,
+  type ShopItemKind,
+} from '../data/shop';
 import { STARTER_FRUITS, type FruitKind } from '../data/curriculum';
 import { STARTER_CUSTOMERS, type CustomerId } from '../data/customers';
 import { STARTER_PRODUCT, type ProductId } from '../data/products';
@@ -37,6 +44,39 @@ function entryOf(stars: StarsState, item: ShopItem, balance: number): ShopEntry 
 export function shopOffer(stars: StarsState): readonly ShopEntry[] {
   const balance = starBalance(stars);
   return SHOP_ITEMS.map((item) => entryOf(stars, item, balance));
+}
+
+export interface ShopDepartment {
+  readonly kind: ShopItemKind;
+  /** The rows of this kind, in the order of the catalogue (a subsequence of shopOffer()). */
+  readonly entries: readonly ShopEntry[];
+  /** At least one entry is 'affordable' – the sign gets a star. */
+  readonly hasAffordable: boolean;
+}
+
+/**
+ * The shelf split into departments (STEP-32), one per `SHOP_DEPARTMENTS` item in that order, and
+ * together they hold every row once. Built from `shopOffer()`, which stays the only way to a
+ * `ShopEntry`.
+ */
+export function shopDepartments(stars: StarsState): readonly ShopDepartment[] {
+  const offer = shopOffer(stars);
+  return SHOP_DEPARTMENTS.map((kind) => {
+    const entries = offer.filter((entry) => entry.item.kind === kind);
+    return { kind, entries, hasAffordable: entries.some((entry) => entry.state === 'affordable') };
+  });
+}
+
+/**
+ * The department the shop opens on, so the child sees what she can buy straight away: the first
+ * with something affordable, else the first with something not owned, else the first of all.
+ */
+export function openingDepartment(stars: StarsState): ShopItemKind {
+  const departments = shopDepartments(stars);
+  const found =
+    departments.find((department) => department.hasAffordable) ??
+    departments.find((department) => department.entries.some((entry) => entry.state !== 'owned'));
+  return found?.kind ?? SHOP_DEPARTMENTS[0] ?? 'fruit';
 }
 
 /** One row, for the thing the child has just tapped. null = the id is not in the catalogue. */

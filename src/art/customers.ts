@@ -6,7 +6,11 @@
 import type { CustomerId } from '../data/customers';
 import { bear } from './bear';
 import { cat } from './cat';
+import { fox } from './fox';
 import { frog } from './frog';
+import { hedgehog } from './hedgehog';
+import { owl } from './owl';
+import { pig } from './pig';
 import { rabbit } from './rabbit';
 
 /** The box every customer is drawn in; `art.test.ts` holds every one of them to it. */
@@ -23,5 +27,13 @@ export function customerArt(id: CustomerId): string {
       return bear();
     case 'frog':
       return frog();
+    case 'fox':
+      return fox();
+    case 'hedgehog':
+      return hedgehog();
+    case 'owl':
+      return owl();
+    case 'pig':
+      return pig();
   }
 }

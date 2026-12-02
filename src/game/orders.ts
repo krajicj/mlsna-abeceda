@@ -70,6 +70,11 @@ export interface OrderInput {
    */
   readonly fruits?: readonly FruitKind[];
   /**
+   * A fruit bought a moment ago: the next counting order uses it, whatever came last, so the child
+   * sees what she bought straight away instead of by luck. Ignored unless it is in `fruits`.
+   */
+  readonly freshFruit?: FruitKind | null;
+  /**
    * What the kitchen can make – `unlockedProducts()` of the shop (STEP-17). Missing or empty means
    * the cake alone: a save from before the shop, and the default the game had all along.
    */
@@ -154,9 +159,10 @@ function countItem(rng: Rng, input: OrderInput, avoid: readonly string[]): Order
   );
   const unlocked = input.fruits?.length ? input.fruits : STARTER_FRUITS;
   const fruits = unlocked.filter((fruit) => fruit !== input.avoidFruit);
+  const fresh = input.freshFruit && unlocked.includes(input.freshFruit) ? input.freshFruit : null;
   return {
     type: 'count',
-    fruit: pick(rng, fruits.length > 0 ? fruits : unlocked),
+    fruit: fresh ?? pick(rng, fruits.length > 0 ? fruits : unlocked),
     amount: Number(element),
   };
 }

@@ -9,7 +9,7 @@ import {
 } from '../data/curriculum';
 import { hasLine } from '../data/lines.cs';
 import type { ProductId } from '../data/products';
-import { SHOP_ITEMS } from '../data/shop';
+import { SHOP_DEPARTMENTS, SHOP_ITEMS } from '../data/shop';
 import type { Order, OrderItem } from './orders';
 import { createRng } from './rng';
 import {
@@ -35,6 +35,7 @@ import {
   repeatSpeech,
   shopAskSpeech,
   shopBoughtSpeech,
+  shopDepartmentSpeech,
   shopPreload,
   shopShortSpeech,
 } from './speech';
@@ -400,6 +401,13 @@ describe('the shop (STEP-15)', () => {
     for (const item of SHOP_ITEMS) {
       expectKnown(shopAskSpeech(item.id));
       expectKnown(shopBoughtSpeech(item.id));
+    }
+  });
+
+  it('names every department of the shop when its sign is tapped (STEP-32)', () => {
+    for (const kind of SHOP_DEPARTMENTS) {
+      expectKnown(shopDepartmentSpeech(kind));
+      expect(shopPreload()).toContain(`shop.department.${kind}`);
     }
   });
 

@@ -14,6 +14,7 @@
 .shop-good,
 .shop-good-art,
 .shop-good-price,
+.shop-department,
 .shop-door,
 .shop-stars,
 .shop-card-panel,
@@ -37,6 +38,16 @@
 
 /* The whole cell answers a tap – 180×172, far over the 88 px of rule 3. */
 .shop-good {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.shop-good[hidden] {
+  display: none;
+}
+
+/* The signs over the shelf, 120×96 – over the 88 px of rule 3. */
+.shop-department {
   pointer-events: auto;
   cursor: pointer;
 }

@@ -113,13 +113,16 @@
 }
 
 /* The radio is its own target: the whole door of the counter, 300×104. */
-.kitchen-radio {
+.kitchen-radio,
+.kitchen-aquarium {
   pointer-events: auto;
   cursor: pointer;
 }
 
 .kitchen-cat,
-.kitchen-radio {
+.kitchen-dog,
+.kitchen-radio,
+.kitchen-aquarium {
   transform-origin: 50% 100%;
 }
 

@@ -39,9 +39,37 @@ describe('customer data', () => {
     expect(isCustomerId('toString')).toBe(false);
   });
 
+  it('keeps the four animals of STEP-33 in the shop too', () => {
+    for (const id of ['fox', 'hedgehog', 'owl', 'pig'] as const) {
+      expect(EVERY).toContain(id);
+      expect(STARTER_CUSTOMERS).not.toContain(id);
+      expect(CUSTOMERS[id].mouth.y * 320).toBeGreaterThan(100);
+      expect(CUSTOMERS[id].mouth.y * 320).toBeLessThan(200);
+      expect(isCustomerId(id)).toBe(true);
+    }
+  });
+
   it('keeps the frog out of the starting three – she is bought in the shop (STEP-15)', () => {
     expect(EVERY).toContain('frog');
     expect(STARTER_CUSTOMERS).not.toContain('frog');
+  });
+});
+
+describe('createCustomerQueue with a fresh animal (STEP-33)', () => {
+  it('sends the freshly bought animal in first, then keeps the rounds fair', () => {
+    const available: CustomerId[] = [...ALL, 'frog', 'fox'];
+    for (let seed = 0; seed < 30; seed += 1) {
+      const queue = createCustomerQueue({ available, first: 'fox', rng: createRng(seed) });
+      const drawn = Array.from({ length: available.length * 2 }, () => queue.next());
+      expect(drawn[0], `seed ${seed}`).toBe('fox');
+      expect(new Set(drawn.slice(0, available.length)).size).toBe(available.length);
+      for (let i = 1; i < drawn.length; i += 1) expect(drawn[i]).not.toBe(drawn[i - 1]);
+    }
+  });
+
+  it('ignores a first animal that is not on offer', () => {
+    const queue = createCustomerQueue({ available: ALL, first: 'fox', rng: createRng(1) });
+    expect(ALL).toContain(queue.next());
   });
 });
 
