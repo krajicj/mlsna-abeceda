@@ -526,6 +526,40 @@ describe('session.buy', () => {
     expect(after).toContain('frog');
   });
 
+  it('serves a bought fruit in the very next counting order, not by luck (STEP-34)', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const session = createSession(withStars(9), { rng: createRng(seed) });
+      expect(session.buy('fruit.pear')).toBe(true);
+      const fruits: string[] = [];
+      for (let order = 0; order < 6; order += 1) {
+        session.complete([]);
+        const counted = countItemOf(session.order);
+        if (counted) fruits.push(counted.fruit);
+      }
+      expect(fruits[0], `seed ${seed}`).toBe('pear');
+    }
+  });
+
+  it('sends a bought animal in as the very next customer (STEP-33)', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const session = createSession(withStars(9), { rng: createRng(seed) });
+      expect(session.buy('customer.fox')).toBe(true);
+      session.complete([]);
+      expect(session.customer, `seed ${seed}`).toBe('fox');
+    }
+  });
+
+  it.each(['fox', 'hedgehog', 'owl', 'pig'])('sends the bought %s in too', (animal) => {
+    const session = createSession(withStars(9), { rng: createRng(11) });
+    expect(session.buy(`customer.${animal}`)).toBe(true);
+    const after = Array.from({ length: 20 }, () => {
+      const who = session.customer;
+      session.complete([]);
+      return who;
+    });
+    expect(after).toContain(animal);
+  });
+
   it('survives a reload – the purchase is read back with the record', () => {
     const storage = withStars(9);
     createSession(storage).buy('customer.frog');

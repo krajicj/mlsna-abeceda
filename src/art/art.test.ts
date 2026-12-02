@@ -5,7 +5,11 @@ import { bear } from './bear';
 import { bell, BELL_SIZE } from './bell';
 import { cat } from './cat';
 import { customerArt, CUSTOMER_HEIGHT, CUSTOMER_WIDTH } from './customers';
+import { fox } from './fox';
 import { frog } from './frog';
+import { hedgehog } from './hedgehog';
+import { owl } from './owl';
+import { pig } from './pig';
 import { rabbit } from './rabbit';
 import { fruitBowl } from './bowl';
 import { bubbleFruit, orderBubble, orderCheck, speakerIcon } from './bubble';
@@ -44,12 +48,19 @@ import { bowlLid } from './lid';
 import { codeDots, keyCap, padlock } from './lock';
 import { shutter } from './shutter';
 import { countPill } from './pill';
-import { star, starsPill } from './star';
+import { star, STAR_PATH, starsPill } from './star';
 import { basket, BASKET_SIZE } from './basket';
 import {
   radioNiche,
   radioSet,
   sleepingCat,
+  sleepingDog,
+  aquariumSet,
+  aquariumNiche,
+  AQUARIUM_HEIGHT,
+  AQUARIUM_WIDTH,
+  DECOR_DOG_HEIGHT,
+  DECOR_DOG_WIDTH,
   DECOR_CAT_HEIGHT,
   DECOR_CAT_WIDTH,
   RADIO_HEIGHT,
@@ -62,13 +73,14 @@ import {
   priceStar,
   shopBackdrop,
   shopBoard,
+  shopDepartmentTab,
   shopDoor,
   shopGoodArt,
   yesButton,
 } from './shop';
 import { decorLayout, shopGoodPicture, shopLayout, ANSWER_SIZE, PRICE_STAR } from './layout';
 import { PRODUCTS } from '../data/products';
-import { SHOP_ITEMS } from '../data/shop';
+import { SHOP_DEPARTMENTS, SHOP_ITEMS } from '../data/shop';
 import { fruit, fruitWidth } from './fruit';
 import { primerBookIcon, primerCaseToggle, primerTile } from './primer';
 import { fitted, INK, PALETTE } from './svg';
@@ -82,6 +94,10 @@ const MODULES: Record<string, string> = {
   rabbit: rabbit(),
   cat: cat(),
   frog: frog(),
+  fox: fox(),
+  hedgehog: hedgehog(),
+  owl: owl(),
+  pig: pig(),
   bell: bell(),
   cakeBase: cakeBase(),
   fruitBowl: fruitBowl(),
@@ -89,6 +105,8 @@ const MODULES: Record<string, string> = {
   blueberry: fruit('blueberry', 88),
   cherry: fruit('cherry', 88),
   raspberry: fruit('raspberry', 88),
+  pear: fruit('pear', 88),
+  mandarin: fruit('mandarin', 88),
   cookie: cookie('K'),
   candle: candle('3'),
   countPill: countPill({ digit: '3', done: false }),
@@ -127,6 +145,9 @@ const MODULES: Record<string, string> = {
   shopBoard: shopBoard({ x: 0, y: 0, width: 660, height: 44 }),
   shopBackdrop: shopBackdrop(1024),
   sleepingCat: sleepingCat(),
+  sleepingDog: sleepingDog(),
+  aquariumSet: aquariumSet(),
+  aquariumNiche: aquariumNiche(decorLayout(1024).aquarium),
   radioSet: radioSet(),
   radioNiche: radioNiche(decorLayout(1024).radio),
   primerBook: primerBookIcon(),
@@ -165,6 +186,11 @@ function unbalancedTags(markup: string): string[] {
   return [...problems, ...stack.map((name) => `unclosed <${name}>`)];
 }
 
+/** The fill of the first `<rect` in the markup – the board of a sign comes before its picture. */
+function firstRectFill(markup: string): string | undefined {
+  return /<rect\b[^>]*\sfill="([^"]*)"/.exec(markup)?.[1];
+}
+
 function attribute(markup: string, name: string): string | undefined {
   return new RegExp(`^<svg[^>]*\\s${name}="([^"]*)"`).exec(markup)?.[1];
 }
@@ -187,6 +213,10 @@ describe('art modules', () => {
     ['rabbit', MODULES['rabbit'], '0 0 260 320', 260, 320],
     ['cat', MODULES['cat'], '0 0 260 320', 260, 320],
     ['frog', MODULES['frog'], '0 0 260 320', 260, 320],
+    ['fox', MODULES['fox'], '0 0 260 320', 260, 320],
+    ['hedgehog', MODULES['hedgehog'], '0 0 260 320', 260, 320],
+    ['owl', MODULES['owl'], '0 0 260 320', 260, 320],
+    ['pig', MODULES['pig'], '0 0 260 320', 260, 320],
     ['bell', MODULES['bell'], '0 0 96 96', 96, 96],
     ['cakeBase', MODULES['cakeBase'], '-7 44 274 182', 220, 146],
     ['fruitBowl', MODULES['fruitBowl'], '0 0 320 140', 320, 140],
@@ -194,6 +224,8 @@ describe('art modules', () => {
     ['blueberry', MODULES['blueberry'], '0 -6 40 52', 68, 88],
     ['cherry', MODULES['cherry'], '0 -6 40 52', 68, 88],
     ['raspberry', MODULES['raspberry'], '0 -6 40 52', 68, 88],
+    ['pear', MODULES['pear'], '0 -6 40 52', 68, 88],
+    ['mandarin', MODULES['mandarin'], '0 -6 40 52', 68, 88],
     ['countPill', MODULES['countPill'], '0 0 40 40', 40, 40],
     ['bowlLid', MODULES['bowlLid'], '0 0 320 80', 320, 80],
     ['hintRing', MODULES['hintRing'], '0 0 96 96', 96, 96],
@@ -263,6 +295,20 @@ describe('art modules', () => {
       DECOR_CAT_HEIGHT,
     ],
     [
+      'sleepingDog',
+      MODULES['sleepingDog'],
+      `0 0 ${DECOR_DOG_WIDTH} ${DECOR_DOG_HEIGHT}`,
+      DECOR_DOG_WIDTH,
+      DECOR_DOG_HEIGHT,
+    ],
+    [
+      'aquariumSet',
+      MODULES['aquariumSet'],
+      `0 0 ${AQUARIUM_WIDTH} ${AQUARIUM_HEIGHT}`,
+      AQUARIUM_WIDTH,
+      AQUARIUM_HEIGHT,
+    ],
+    [
       'radioSet',
       MODULES['radioSet'],
       `0 0 ${RADIO_WIDTH} ${RADIO_HEIGHT}`,
@@ -298,16 +344,29 @@ describe('art modules', () => {
   });
 
   it('tells the customers apart by their skin', () => {
-    expect(customerArt('bear')).toContain(PALETTE.fur);
-    expect(customerArt('rabbit')).toContain(PALETTE.furRabbit);
-    expect(customerArt('cat')).toContain(PALETTE.furCat);
-    expect(customerArt('frog')).toContain(PALETTE.frog);
-    expect(customerArt('rabbit')).not.toContain(PALETTE.fur);
-    expect(customerArt('cat')).not.toContain(PALETTE.furRabbit);
-    // The frog is the one customer with no fur at all – she must not borrow anyone's.
-    expect(customerArt('frog')).not.toContain(PALETTE.fur);
-    expect(customerArt('frog')).not.toContain(PALETTE.furRabbit);
-    expect(customerArt('frog')).not.toContain(PALETTE.furCat);
+    // One dominant colour per animal; each drawing has its own and none of the others' (STEP-33).
+    const skin: Record<CustomerId, string> = {
+      bear: PALETTE.fur,
+      rabbit: PALETTE.furRabbit,
+      cat: PALETTE.furCat,
+      frog: PALETTE.frog,
+      fox: PALETTE.furFox,
+      hedgehog: PALETTE.hedgehogSpikes,
+      owl: PALETTE.owl,
+      pig: PALETTE.pig,
+    };
+    expect(new Set(Object.values(skin)).size).toBe(ALL_CUSTOMERS.length);
+    for (const id of ALL_CUSTOMERS) {
+      const markup = customerArt(id);
+      expect(markup, id).toContain(skin[id]);
+      for (const other of ALL_CUSTOMERS.filter((o) => o !== id)) {
+        expect(markup, `${id} must not use the skin of ${other}`).not.toContain(skin[other]);
+      }
+    }
+  });
+
+  it.each(ALL_CUSTOMERS)('clips %s at the counter line, 300 px down', (id) => {
+    expect(/<clipPath[^>]*><rect[^>]*height="300"/.test(customerArt(id))).toBe(true);
   });
 
   it('makes the bell a target a thumb can hit', () => {
@@ -348,6 +407,14 @@ describe('art modules', () => {
     expect(attribute(fruit('strawberry', 52), 'width')).toBe('40');
     expect(attribute(fruit('cherry', 26), 'width')).toBe('20');
     expect(fruitWidth(44)).toBe(34);
+  });
+
+  it('draws every pair of the six fruits differently (STEP-34)', () => {
+    for (const [index, a] of FRUITS.entries()) {
+      for (const b of FRUITS.slice(index + 1)) {
+        expect(fruit(a, 88), `${a} / ${b}`).not.toBe(fruit(b, 88));
+      }
+    }
   });
 
   it.each(FRUITS)('draws the %s in its own colour', (kind) => {
@@ -416,6 +483,14 @@ describe('art modules', () => {
     expect(attribute(markup, 'height')).toBe(String(panel.height));
     expect(markup).toContain(PALETTE.brass); // the dial of the radio inside the opening
     expect(Math.min(panel.width, panel.height)).toBeGreaterThanOrEqual(88); // rule 3
+  });
+
+  it('fills the next to last door of the counter with the aquarium, at the size of the door', () => {
+    const panel = decorLayout(1024).aquarium;
+    const markup = aquariumNiche(panel);
+    expect(attribute(markup, 'width')).toBe(String(panel.width));
+    expect(attribute(markup, 'height')).toBe(String(panel.height));
+    expect(markup).toContain(PALETTE.fish);
   });
 
   it('redraws the backdrop for the stage width it is given', () => {
@@ -506,6 +581,37 @@ describe('art modules', () => {
       expect(Math.max(width / box.width, height / box.height)).toBeCloseTo(1, 5);
     },
   );
+
+  describe.each(SHOP_DEPARTMENTS)('the sign of the %s department (STEP-32)', (kind) => {
+    const rect = shopLayout(1024).departments[0]!;
+    const sign = (selected: boolean, affordable: boolean) =>
+      shopDepartmentTab(kind, rect, { selected, affordable });
+    const count = (markup: string, needle: string) => markup.split(needle).length - 1;
+
+    it.each([
+      [true, true],
+      [true, false],
+      [false, true],
+      [false, false],
+    ])('is a balanced svg of the size of its box (selected %s, affordable %s)', (s, a) => {
+      const markup = sign(s, a);
+      expect(markup.trimStart().startsWith('<svg')).toBe(true);
+      expect(unbalancedTags(markup)).toEqual([]);
+      expect(attribute(markup, 'width')).toBe(String(rect.width));
+      expect(attribute(markup, 'height')).toBe(String(rect.height));
+    });
+
+    it('carries the star only when something here can be bought', () => {
+      expect(count(sign(false, true), STAR_PATH)).toBe(count(sign(false, false), STAR_PATH) + 1);
+    });
+
+    it('is mint when chosen and wood otherwise, and dimmed only when not chosen', () => {
+      expect(firstRectFill(sign(true, false))).toBe(PALETTE.mintLight);
+      expect(firstRectFill(sign(false, false))).toBe(PALETTE.woodLight);
+      expect(count(sign(false, false), '<g opacity="0.6">')).toBe(1);
+      expect(count(sign(true, false), '<g opacity="0.6">')).toBe(0);
+    });
+  });
 
   it('shrinks the frog into the cell instead of cropping her', () => {
     const box = shopGoodPicture(shopLayout(1024).goods[0]!);

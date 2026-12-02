@@ -24,6 +24,8 @@ export interface CustomerQueue {
 
 export function createCustomerQueue(options: {
   readonly available: readonly CustomerId[];
+  /** An animal bought a moment ago: it comes first, so the child sees it at once. */
+  readonly first?: CustomerId;
   readonly rng?: Rng;
 }): CustomerQueue {
   const rng = options.rng ?? systemRng;
@@ -34,6 +36,10 @@ export function createCustomerQueue(options: {
 
   function refill(): void {
     bag = shuffle(rng, pool);
+    // Only the very first round: `last` is still null there, so the seam rule below stays untouched.
+    if (options.first && last === null && pool.includes(options.first)) {
+      bag = [options.first, ...bag.filter((who) => who !== options.first)];
+    }
     // The seam between two rounds is the only place the same animal could come twice in a row.
     if (bag.length > 1 && bag[0] === last) {
       const first = bag[0] as CustomerId;

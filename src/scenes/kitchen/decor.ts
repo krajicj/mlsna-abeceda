@@ -1,8 +1,9 @@
 /**
  * What the child has bought for the kitchen (docs/navrh-hry.md 7.3a): a cat asleep on the floor in
- * the bottom right corner and a radio built into the counter, in place of one of its doors. Neither
- * is furniture – both answer a tap: the cat stretches and meows, the radio bounces and plays a few
- * notes. That is all they do, and that is the point: they are toys at the edge of the scene, they
+ * the bottom right corner with a dog beside her, and a radio and an aquarium built into the counter,
+ * each in place of one of its doors. None is furniture – all answer a tap: the cat stretches and
+ * meows, the dog hops and barks, the radio bounces and plays a few notes, the aquarium wobbles and
+ * bubbles. That is all they do, and that is the point: they are toys at the edge of the scene, they
  * cost nothing, break nothing and lead nowhere (rule 2).
  *
  * They never speak (no voice, no narrator) and they never touch the order: a tap during counting is
@@ -12,7 +13,7 @@
  * kitchen (the shop is a scene of its own), so nothing here has to listen for one.
  */
 import type { SfxPlayer } from '../../audio/sfx';
-import { radioNiche, sleepingCat } from '../../art/decor';
+import { aquariumNiche, radioNiche, sleepingCat, sleepingDog } from '../../art/decor';
 import { decorLayout } from '../../art/layout';
 import { customerHelloSfx } from '../../data/sfx';
 import type { DecorationId } from '../../data/shop';
@@ -22,7 +23,16 @@ import { createMotion, layer, place } from './dom';
 const MEOW = customerHelloSfx('cat');
 /** The radio has one sound of its own – a few notes, generated in STEP-16. */
 const TUNE = 'decor.radio.tune';
+/** The dog and the aquarium have a sound of their own (STEP-35), generated with the others. */
+const BARK = 'decor.dog.bark';
+const BUBBLE = 'decor.aquarium.bubble';
 const STRETCH_MS = 420;
+const HOP_MS = 320;
+/** The bark is short; until it ends the dog ignores further taps. */
+const BARK_MS = 900;
+const WOBBLE_MS = 600;
+/** The bubbling runs about a second and a half; until it ends the aquarium ignores taps. */
+const BUBBLE_MS = 1600;
 const WIGGLE_MS = 320;
 /** The tune runs about two seconds; until it ends the radio ignores further taps. */
 const TUNE_MS = 2200;
@@ -43,12 +53,20 @@ export function createDecor(options: {
   catEl.innerHTML = sleepingCat();
   const catTarget = layer('kitchen-decor-target');
   const radioEl = layer('kitchen-decor-piece kitchen-radio');
-  wrap.append(radioEl, catEl, catTarget);
+  const aquariumEl = layer('kitchen-decor-piece kitchen-aquarium');
+  const dogEl = layer('kitchen-decor-piece kitchen-dog');
+  dogEl.innerHTML = sleepingDog();
+  const dogTarget = layer('kitchen-decor-target');
+  // Targets last, so they win the tap where a drawing and a door overlap by a few pixels.
+  wrap.append(radioEl, aquariumEl, catEl, dogEl, catTarget, dogTarget);
   options.root.append(wrap);
 
   const motion = createMotion();
   /** The radio is mid-tune; a second tap would only stack two melodies on top of each other. */
   let playing = false;
+  /** The same guard for the dog's bark and the aquarium's bubbling. */
+  let barking = false;
+  let bubbling = false;
 
   function meow(): void {
     options.sfx.play(MEOW);
@@ -61,6 +79,44 @@ export function createDecor(options: {
       ],
       { duration: STRETCH_MS, easing: 'ease-in-out' },
     );
+  }
+
+  function bark(): void {
+    if (barking) return;
+    barking = true;
+    options.sfx.play(BARK);
+    motion.animate(
+      dogEl,
+      [
+        { transform: 'translateY(0px) rotate(0deg)' },
+        { transform: 'translateY(-6px) rotate(-2deg)', offset: 0.4 },
+        { transform: 'translateY(0px) rotate(2deg)', offset: 0.75 },
+        { transform: 'translateY(0px) rotate(0deg)' },
+      ],
+      { duration: HOP_MS, easing: 'ease-in-out' },
+    );
+    motion.after(BARK_MS, () => {
+      barking = false;
+    });
+  }
+
+  function bubble(): void {
+    if (bubbling) return;
+    bubbling = true;
+    options.sfx.play(BUBBLE);
+    motion.animate(
+      aquariumEl,
+      [
+        { transform: 'translateX(0px)' },
+        { transform: 'translateX(-3px)', offset: 0.25 },
+        { transform: 'translateX(3px)', offset: 0.75 },
+        { transform: 'translateX(0px)' },
+      ],
+      { duration: WOBBLE_MS, easing: 'ease-in-out' },
+    );
+    motion.after(BUBBLE_MS, () => {
+      bubbling = false;
+    });
   }
 
   function play(): void {
@@ -86,6 +142,14 @@ export function createDecor(options: {
     event.preventDefault();
     meow();
   });
+  dogTarget.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    bark();
+  });
+  aquariumEl.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    bubble();
+  });
   radioEl.addEventListener('pointerdown', (event) => {
     event.preventDefault();
     play();
@@ -103,6 +167,14 @@ export function createDecor(options: {
       catEl.hidden = !hasCat;
       catTarget.hidden = !hasCat;
       radioEl.hidden = !owned.has('radio');
+      place(dogEl, boxes.dog);
+      place(dogTarget, boxes.dogTarget);
+      place(aquariumEl, boxes.aquarium);
+      aquariumEl.innerHTML = aquariumNiche(boxes.aquarium);
+      const hasDog = owned.has('dog');
+      dogEl.hidden = !hasDog;
+      dogTarget.hidden = !hasDog;
+      aquariumEl.hidden = !owned.has('aquarium');
     },
     destroy() {
       motion.cancelAll();

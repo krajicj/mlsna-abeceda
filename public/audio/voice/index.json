@@ -120,6 +120,18 @@
           "bytes": 21778,
           "loudness": -18
         },
+        "count.enough.1.mandarin": {
+          "hash": "a212038d65dba8c6",
+          "text": "Už máme jednu mandarinku, to stačí!",
+          "bytes": 24286,
+          "loudness": -18
+        },
+        "count.enough.1.pear": {
+          "hash": "f657eda1c336b39e",
+          "text": "Už máme jednu hrušku, to stačí!",
+          "bytes": 20525,
+          "loudness": -18
+        },
         "count.enough.1.raspberry": {
           "hash": "92f0bd154d83a392",
           "text": "Už máme jednu malinu, to stačí!",
@@ -142,6 +154,18 @@
           "hash": "fec3abde6f450c5f",
           "text": "Už máme deset třešní, to stačí!",
           "bytes": 19480,
+          "loudness": -18
+        },
+        "count.enough.10.mandarin": {
+          "hash": "5647aa96d62d6a6c",
+          "text": "Už máme deset mandarinek, to stačí!",
+          "bytes": 21778,
+          "loudness": -18
+        },
+        "count.enough.10.pear": {
+          "hash": "ca8298059f5d6be4",
+          "text": "Už máme deset hrušek, to stačí!",
+          "bytes": 20525,
           "loudness": -18
         },
         "count.enough.10.raspberry": {
@@ -168,6 +192,18 @@
           "bytes": 18017,
           "loudness": -18
         },
+        "count.enough.2.mandarin": {
+          "hash": "69a79439d71e3127",
+          "text": "Už máme dvě mandarinky, to stačí!",
+          "bytes": 22196,
+          "loudness": -18
+        },
+        "count.enough.2.pear": {
+          "hash": "f639677dc46b3ab0",
+          "text": "Už máme dvě hrušky, to stačí!",
+          "bytes": 19062,
+          "loudness": -18
+        },
         "count.enough.2.raspberry": {
           "hash": "64c0181999832de5",
           "text": "Už máme dvě maliny, to stačí!",
@@ -192,6 +228,18 @@
           "bytes": 19062,
           "loudness": -18
         },
+        "count.enough.3.mandarin": {
+          "hash": "dae9787b13504a0c",
+          "text": "Už máme tři mandarinky, to stačí!",
+          "bytes": 21778,
+          "loudness": -18
+        },
+        "count.enough.3.pear": {
+          "hash": "c4b13b40f742d7f1",
+          "text": "Už máme tři hrušky, to stačí!",
+          "bytes": 18853,
+          "loudness": -18
+        },
         "count.enough.3.raspberry": {
           "hash": "46ce2cf0d28f4456",
           "text": "Už máme tři maliny, to stačí!",
@@ -213,6 +261,18 @@
         "count.enough.4.cherry": {
           "hash": "888b20e20856a7d4",
           "text": "Už máme čtyři třešně, to stačí!",
+          "bytes": 21778,
+          "loudness": -18
+        },
+        "count.enough.4.mandarin": {
+          "hash": "8d33b987d8b58cc3",
+          "text": "Už máme čtyři mandarinky, to stačí!",
+          "bytes": 22196,
+          "loudness": -18
+        },
+        "count.enough.4.pear": {
+          "hash": "318f49697ac95a90",
+          "text": "Už máme čtyři hrušky, to stačí!",
           "bytes": 21778,
           "loudness": -18
         },
@@ -240,6 +300,18 @@
           "bytes": 18435,
           "loudness": -18
         },
+        "count.enough.5.mandarin": {
+          "hash": "5026ee1e23268b01",
+          "text": "Už máme pět mandarinek, to stačí!",
+          "bytes": 22823,
+          "loudness": -18
+        },
+        "count.enough.5.pear": {
+          "hash": "c4f52dffd7a1124e",
+          "text": "Už máme pět hrušek, to stačí!",
+          "bytes": 19062,
+          "loudness": -18
+        },
         "count.enough.5.raspberry": {
           "hash": "ceca3e8908883b95",
           "text": "Už máme pět malin, to stačí!",
@@ -262,6 +334,18 @@
           "hash": "a7f7f25720792971",
           "text": "Už máme šest třešní, to stačí!",
           "bytes": 20525,
+          "loudness": -18
+        },
+        "count.enough.6.mandarin": {
+          "hash": "f6d17c390efd767c",
+          "text": "Už máme šest mandarinek, to stačí!",
+          "bytes": 23241,
+          "loudness": -18
+        },
+        "count.enough.6.pear": {
+          "hash": "0f6535ebcbf4cd0f",
+          "text": "Už máme šest hrušek, to stačí!",
+          "bytes": 19898,
           "loudness": -18
         },
         "count.enough.6.raspberry": {
@@ -288,6 +372,18 @@
           "bytes": 23659,
           "loudness": -18
         },
+        "count.enough.7.mandarin": {
+          "hash": "4bbbb16b66822f19",
+          "text": "Už máme sedm mandarinek, to stačí!",
+          "bytes": 23241,
+          "loudness": -18
+        },
+        "count.enough.7.pear": {
+          "hash": "fb72cd0142e5934b",
+          "text": "Už máme sedm hrušek, to stačí!",
+          "bytes": 19480,
+          "loudness": -18
+        },
         "count.enough.7.raspberry": {
           "hash": "df70bea8c185cb28",
           "text": "Už máme sedm malin, to stačí!",
@@ -312,6 +408,18 @@
           "bytes": 20942,
           "loudness": -18
         },
+        "count.enough.8.mandarin": {
+          "hash": "e04d976ca7d0108e",
+          "text": "Už máme osm mandarinek, to stačí!",
+          "bytes": 23241,
+          "loudness": -18
+        },
+        "count.enough.8.pear": {
+          "hash": "02c2ee7b4268ebfe",
+          "text": "Už máme osm hrušek, to stačí!",
+          "bytes": 18853,
+          "loudness": -18
+        },
         "count.enough.8.raspberry": {
           "hash": "baa2d2d9d7ed01e1",
           "text": "Už máme osm malin, to stačí!",
@@ -334,6 +442,18 @@
           "hash": "1f9bef3e4e2e77f2",
           "text": "Už máme devět třešní, to stačí!",
           "bytes": 19898,
+          "loudness": -18
+        },
+        "count.enough.9.mandarin": {
+          "hash": "f7389ca8021cfb92",
+          "text": "Už máme devět mandarinek, to stačí!",
+          "bytes": 22823,
+          "loudness": -18
+        },
+        "count.enough.9.pear": {
+          "hash": "ac6381f239bea345",
+          "text": "Už máme devět hrušek, to stačí!",
+          "bytes": 19480,
           "loudness": -18
         },
         "count.enough.9.raspberry": {
@@ -750,6 +870,18 @@
           "bytes": 14255,
           "loudness": -18
         },
+        "order.count.1.mandarin": {
+          "hash": "8dc820d643cd8f5a",
+          "text": "Prosím jednu mandarinku.",
+          "bytes": 17181,
+          "loudness": -18
+        },
+        "order.count.1.pear": {
+          "hash": "0ae0c43dae989703",
+          "text": "Prosím jednu hrušku.",
+          "bytes": 16554,
+          "loudness": -18
+        },
         "order.count.1.raspberry": {
           "hash": "dd0853894a5442e7",
           "text": "Prosím jednu malinu.",
@@ -774,6 +906,18 @@
           "bytes": 13628,
           "loudness": -18
         },
+        "order.count.10.mandarin": {
+          "hash": "12feb1c56abdf848",
+          "text": "Prosím deset mandarinek.",
+          "bytes": 18435,
+          "loudness": -18
+        },
+        "order.count.10.pear": {
+          "hash": "20aaffb8f9526e77",
+          "text": "Prosím deset hrušek.",
+          "bytes": 13210,
+          "loudness": -18
+        },
         "order.count.10.raspberry": {
           "hash": "04faf426b13d591f",
           "text": "Prosím deset malin.",
@@ -795,6 +939,18 @@
         "order.count.2.cherry": {
           "hash": "407bf7542f001b01",
           "text": "Prosím dvě třešně.",
+          "bytes": 13837,
+          "loudness": -18
+        },
+        "order.count.2.mandarin": {
+          "hash": "4402ea16609c1908",
+          "text": "Prosím dvě mandarinky.",
+          "bytes": 13628,
+          "loudness": -18
+        },
+        "order.count.2.pear": {
+          "hash": "43a93fa97a3d0af3",
+          "text": "Prosím dvě hrušky.",
           "bytes": 13837,
           "loudness": -18
         },
@@ -822,6 +978,18 @@
           "bytes": 13837,
           "loudness": -18
         },
+        "order.count.3.mandarin": {
+          "hash": "84eb783effc928cf",
+          "text": "Prosím tři mandarinky.",
+          "bytes": 14255,
+          "loudness": -18
+        },
+        "order.count.3.pear": {
+          "hash": "bfa759eb53bc2467",
+          "text": "Prosím tři hrušky.",
+          "bytes": 12792,
+          "loudness": -18
+        },
         "order.count.3.raspberry": {
           "hash": "e912727d24aaed60",
           "text": "Prosím tři maliny.",
@@ -844,6 +1012,18 @@
           "hash": "aee7164c48fb05d1",
           "text": "Prosím čtyři třešně.",
           "bytes": 15091,
+          "loudness": -18
+        },
+        "order.count.4.mandarin": {
+          "hash": "4b2a2fc8432d222a",
+          "text": "Prosím čtyři mandarinky.",
+          "bytes": 14673,
+          "loudness": -18
+        },
+        "order.count.4.pear": {
+          "hash": "98bb7891d5674631",
+          "text": "Prosím čtyři hrušky.",
+          "bytes": 13628,
           "loudness": -18
         },
         "order.count.4.raspberry": {
@@ -870,6 +1050,18 @@
           "bytes": 15509,
           "loudness": -18
         },
+        "order.count.5.mandarin": {
+          "hash": "6d518f633a33ca5f",
+          "text": "Prosím pět mandarinek.",
+          "bytes": 13628,
+          "loudness": -18
+        },
+        "order.count.5.pear": {
+          "hash": "72234e407585e949",
+          "text": "Prosím pět hrušek.",
+          "bytes": 12165,
+          "loudness": -18
+        },
         "order.count.5.raspberry": {
           "hash": "e8c7919946be24f9",
           "text": "Prosím pět malin.",
@@ -892,6 +1084,18 @@
           "hash": "9037d0ec86913abc",
           "text": "Prosím šest třešní.",
           "bytes": 15509,
+          "loudness": -18
+        },
+        "order.count.6.mandarin": {
+          "hash": "f7d5aac34c15eb0a",
+          "text": "Prosím šest mandarinek.",
+          "bytes": 14255,
+          "loudness": -18
+        },
+        "order.count.6.pear": {
+          "hash": "ebac05bbc8932573",
+          "text": "Prosím šest hrušek.",
+          "bytes": 13210,
           "loudness": -18
         },
         "order.count.6.raspberry": {
@@ -918,6 +1122,18 @@
           "bytes": 16972,
           "loudness": -18
         },
+        "order.count.7.mandarin": {
+          "hash": "e560c4ae28ddc0b7",
+          "text": "Prosím sedm mandarinek.",
+          "bytes": 15509,
+          "loudness": -18
+        },
+        "order.count.7.pear": {
+          "hash": "2325768bda3cafed",
+          "text": "Prosím sedm hrušek.",
+          "bytes": 12792,
+          "loudness": -18
+        },
         "order.count.7.raspberry": {
           "hash": "f03683f9f605de61",
           "text": "Prosím sedm malin.",
@@ -942,6 +1158,18 @@
           "bytes": 13628,
           "loudness": -18
         },
+        "order.count.8.mandarin": {
+          "hash": "4de7245a7091a22b",
+          "text": "Prosím osm mandarinek.",
+          "bytes": 14255,
+          "loudness": -18
+        },
+        "order.count.8.pear": {
+          "hash": "3e3345e1cad44ab6",
+          "text": "Prosím osm hrušek.",
+          "bytes": 12792,
+          "loudness": -18
+        },
         "order.count.8.raspberry": {
           "hash": "17e40b3de7caccb0",
           "text": "Prosím osm malin.",
@@ -964,6 +1192,18 @@
           "hash": "342bdb08af50854f",
           "text": "Prosím devět třešní.",
           "bytes": 13837,
+          "loudness": -18
+        },
+        "order.count.9.mandarin": {
+          "hash": "078a09ad22bfe362",
+          "text": "Prosím devět mandarinek.",
+          "bytes": 14255,
+          "loudness": -18
+        },
+        "order.count.9.pear": {
+          "hash": "fce0b3a8ee1f6210",
+          "text": "Prosím devět hrušek.",
+          "bytes": 13628,
           "loudness": -18
         },
         "order.count.9.raspberry": {
@@ -1566,6 +1806,18 @@
           "bytes": 14673,
           "loudness": -18
         },
+        "order.next.count.1.mandarin": {
+          "hash": "a57162043e57be99",
+          "text": "A ještě jednu mandarinku.",
+          "bytes": 16972,
+          "loudness": -18
+        },
+        "order.next.count.1.pear": {
+          "hash": "8a3faa3e9e14057d",
+          "text": "A ještě jednu hrušku.",
+          "bytes": 13837,
+          "loudness": -18
+        },
         "order.next.count.1.raspberry": {
           "hash": "cda11ec370a63360",
           "text": "A ještě jednu malinu.",
@@ -1588,6 +1840,18 @@
           "hash": "436b990ca4bd7210",
           "text": "A ještě deset třešní.",
           "bytes": 15091,
+          "loudness": -18
+        },
+        "order.next.count.10.mandarin": {
+          "hash": "f4c864d82b493c3e",
+          "text": "A ještě deset mandarinek.",
+          "bytes": 16554,
+          "loudness": -18
+        },
+        "order.next.count.10.pear": {
+          "hash": "a504fed174de2c8b",
+          "text": "A ještě deset hrušek.",
+          "bytes": 15718,
           "loudness": -18
         },
         "order.next.count.10.raspberry": {
@@ -1614,6 +1878,18 @@
           "bytes": 13837,
           "loudness": -18
         },
+        "order.next.count.2.mandarin": {
+          "hash": "09b8f21c9c3c2095",
+          "text": "A ještě dvě mandarinky.",
+          "bytes": 16136,
+          "loudness": -18
+        },
+        "order.next.count.2.pear": {
+          "hash": "040f42fd3db9bc70",
+          "text": "A ještě dvě hrušky.",
+          "bytes": 12792,
+          "loudness": -18
+        },
         "order.next.count.2.raspberry": {
           "hash": "4857ab3369ba070b",
           "text": "A ještě dvě maliny.",
@@ -1636,6 +1912,18 @@
           "hash": "f7ebeb7c69fe1719",
           "text": "A ještě tři třešně.",
           "bytes": 15091,
+          "loudness": -18
+        },
+        "order.next.count.3.mandarin": {
+          "hash": "ca26e5a2ab7895a3",
+          "text": "A ještě tři mandarinky.",
+          "bytes": 14255,
+          "loudness": -18
+        },
+        "order.next.count.3.pear": {
+          "hash": "ab16ba2fac1f8561",
+          "text": "A ještě tři hrušky.",
+          "bytes": 13628,
           "loudness": -18
         },
         "order.next.count.3.raspberry": {
@@ -1662,6 +1950,18 @@
           "bytes": 14255,
           "loudness": -18
         },
+        "order.next.count.4.mandarin": {
+          "hash": "82d1ee982b2005ae",
+          "text": "A ještě čtyři mandarinky.",
+          "bytes": 18017,
+          "loudness": -18
+        },
+        "order.next.count.4.pear": {
+          "hash": "daa143d417f0a197",
+          "text": "A ještě čtyři hrušky.",
+          "bytes": 13628,
+          "loudness": -18
+        },
         "order.next.count.4.raspberry": {
           "hash": "319917245ed33501",
           "text": "A ještě čtyři maliny.",
@@ -1684,6 +1984,18 @@
           "hash": "48ea8fe7ac12ba58",
           "text": "A ještě pět třešní.",
           "bytes": 14255,
+          "loudness": -18
+        },
+        "order.next.count.5.mandarin": {
+          "hash": "d969ee7c538372bc",
+          "text": "A ještě pět mandarinek.",
+          "bytes": 14255,
+          "loudness": -18
+        },
+        "order.next.count.5.pear": {
+          "hash": "84e359bf2a9f8654",
+          "text": "A ještě pět hrušek.",
+          "bytes": 16972,
           "loudness": -18
         },
         "order.next.count.5.raspberry": {
@@ -1710,6 +2022,18 @@
           "bytes": 14255,
           "loudness": -18
         },
+        "order.next.count.6.mandarin": {
+          "hash": "ad5029afc6aad4b1",
+          "text": "A ještě šest mandarinek.",
+          "bytes": 16136,
+          "loudness": -18
+        },
+        "order.next.count.6.pear": {
+          "hash": "0bd1ae3cae94dc67",
+          "text": "A ještě šest hrušek.",
+          "bytes": 13628,
+          "loudness": -18
+        },
         "order.next.count.6.raspberry": {
           "hash": "2de635bf639009f0",
           "text": "A ještě šest malin.",
@@ -1732,6 +2056,18 @@
           "hash": "b4caeed6bb484dc8",
           "text": "A ještě sedm třešní.",
           "bytes": 15091,
+          "loudness": -18
+        },
+        "order.next.count.7.mandarin": {
+          "hash": "e0c0a752b7f8fc79",
+          "text": "A ještě sedm mandarinek.",
+          "bytes": 17181,
+          "loudness": -18
+        },
+        "order.next.count.7.pear": {
+          "hash": "9fe32fe9a6422bd2",
+          "text": "A ještě sedm hrušek.",
+          "bytes": 13210,
           "loudness": -18
         },
         "order.next.count.7.raspberry": {
@@ -1758,6 +2094,18 @@
           "bytes": 13837,
           "loudness": -18
         },
+        "order.next.count.8.mandarin": {
+          "hash": "27172fb8dc89f57a",
+          "text": "A ještě osm mandarinek.",
+          "bytes": 15718,
+          "loudness": -18
+        },
+        "order.next.count.8.pear": {
+          "hash": "9b5f30b54cd412bc",
+          "text": "A ještě osm hrušek.",
+          "bytes": 13210,
+          "loudness": -18
+        },
         "order.next.count.8.raspberry": {
           "hash": "60a8ff70e8e565b8",
           "text": "A ještě osm malin.",
@@ -1780,6 +2128,18 @@
           "hash": "42002cec2df34231",
           "text": "A ještě devět třešní.",
           "bytes": 13210,
+          "loudness": -18
+        },
+        "order.next.count.9.mandarin": {
+          "hash": "3818bb4b6db69b83",
+          "text": "A ještě devět mandarinek.",
+          "bytes": 17181,
+          "loudness": -18
+        },
+        "order.next.count.9.pear": {
+          "hash": "44f5d439afa885ee",
+          "text": "A ještě devět hrušek.",
+          "bytes": 15718,
           "loudness": -18
         },
         "order.next.count.9.raspberry": {
@@ -2694,10 +3054,40 @@
           "bytes": 10285,
           "loudness": -18
         },
+        "shop.ask.customer.fox": {
+          "hash": "5897a4d268074fe9",
+          "text": "Chceš pozvat lišku za pět hvězdiček?",
+          "bytes": 19062,
+          "loudness": -18
+        },
         "shop.ask.customer.frog": {
           "hash": "9121e7b487f29660",
           "text": "Chceš pozvat žabku za pět hvězdiček?",
           "bytes": 20316,
+          "loudness": -18
+        },
+        "shop.ask.customer.hedgehog": {
+          "hash": "4b8f8016b661b9ba",
+          "text": "Chceš pozvat ježka za pět hvězdiček?",
+          "bytes": 21778,
+          "loudness": -18
+        },
+        "shop.ask.customer.owl": {
+          "hash": "1586a7d9b197d769",
+          "text": "Chceš pozvat sovičku za pět hvězdiček?",
+          "bytes": 19480,
+          "loudness": -18
+        },
+        "shop.ask.customer.pig": {
+          "hash": "db5d3dc90bfe8733",
+          "text": "Chceš pozvat prasátko za pět hvězdiček?",
+          "bytes": 22823,
+          "loudness": -18
+        },
+        "shop.ask.decor.aquarium": {
+          "hash": "5c70965444e14feb",
+          "text": "Chceš koupit akvárium s rybičkou za pět hvězdiček?",
+          "bytes": 28466,
           "loudness": -18
         },
         "shop.ask.decor.cat": {
@@ -2706,10 +3096,28 @@
           "bytes": 22405,
           "loudness": -18
         },
+        "shop.ask.decor.dog": {
+          "hash": "d45526eacefbe52f",
+          "text": "Chceš koupit pejska za pět hvězdiček?",
+          "bytes": 20525,
+          "loudness": -18
+        },
         "shop.ask.decor.radio": {
           "hash": "92e948d183791a33",
           "text": "Chceš koupit rádio za pět hvězdiček?",
           "bytes": 20525,
+          "loudness": -18
+        },
+        "shop.ask.fruit.mandarin": {
+          "hash": "7d85a11e73aea7f7",
+          "text": "Chceš koupit mandarinky za tři hvězdičky?",
+          "bytes": 22196,
+          "loudness": -18
+        },
+        "shop.ask.fruit.pear": {
+          "hash": "7be96634fc58491c",
+          "text": "Chceš koupit hrušky za tři hvězdičky?",
+          "bytes": 21778,
           "loudness": -18
         },
         "shop.ask.fruit.raspberry": {
@@ -2730,10 +3138,40 @@
           "bytes": 22405,
           "loudness": -18
         },
+        "shop.bought.customer.fox": {
+          "hash": "8d5c03e341a8023b",
+          "text": "Liška přijde na návštěvu!",
+          "bytes": 16554,
+          "loudness": -18
+        },
         "shop.bought.customer.frog": {
           "hash": "869fdd0e185c7522",
           "text": "Žabka přijde na návštěvu!",
           "bytes": 15091,
+          "loudness": -18
+        },
+        "shop.bought.customer.hedgehog": {
+          "hash": "ba94aba62acce2a9",
+          "text": "Ježek přijde na návštěvu!",
+          "bytes": 15091,
+          "loudness": -18
+        },
+        "shop.bought.customer.owl": {
+          "hash": "748d26c8ee91366c",
+          "text": "Sovička přijde na návštěvu!",
+          "bytes": 19480,
+          "loudness": -18
+        },
+        "shop.bought.customer.pig": {
+          "hash": "060910d863c1a238",
+          "text": "Prasátko přijde na návštěvu!",
+          "bytes": 18853,
+          "loudness": -18
+        },
+        "shop.bought.decor.aquarium": {
+          "hash": "f022cf884e237f1e",
+          "text": "Akvárium je tvoje!",
+          "bytes": 12792,
           "loudness": -18
         },
         "shop.bought.decor.cat": {
@@ -2742,10 +3180,28 @@
           "bytes": 12374,
           "loudness": -18
         },
+        "shop.bought.decor.dog": {
+          "hash": "540a602a0c7e289b",
+          "text": "Pejsek je tvůj!",
+          "bytes": 11747,
+          "loudness": -18
+        },
         "shop.bought.decor.radio": {
           "hash": "155c2838e488fe3e",
           "text": "Rádio je tvoje!",
           "bytes": 11328,
+          "loudness": -18
+        },
+        "shop.bought.fruit.mandarin": {
+          "hash": "2759cafe46da7e11",
+          "text": "Mandarinky jsou tvoje!",
+          "bytes": 13210,
+          "loudness": -18
+        },
+        "shop.bought.fruit.pear": {
+          "hash": "391c285f6b8abd8b",
+          "text": "Hrušky jsou tvoje!",
+          "bytes": 13210,
           "loudness": -18
         },
         "shop.bought.fruit.raspberry": {
@@ -2764,6 +3220,30 @@
           "hash": "08689fd3667481c5",
           "text": "Palačinky jsou tvoje! Můžeš je dělat.",
           "bytes": 25122,
+          "loudness": -18
+        },
+        "shop.department.customer": {
+          "hash": "4263f6df28250f74",
+          "text": "Tady jsou zvířátka.",
+          "bytes": 13837,
+          "loudness": -18
+        },
+        "shop.department.decoration": {
+          "hash": "736536091f50f2af",
+          "text": "Tady jsou hračky do kuchyně.",
+          "bytes": 16136,
+          "loudness": -18
+        },
+        "shop.department.fruit": {
+          "hash": "9ede1f46e11140dd",
+          "text": "Tady je ovoce.",
+          "bytes": 14255,
+          "loudness": -18
+        },
+        "shop.department.product": {
+          "hash": "65080d65f8420fae",
+          "text": "Tady jsou nové dobroty.",
+          "bytes": 14255,
           "loudness": -18
         },
         "shop.hello.1": {

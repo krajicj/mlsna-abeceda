@@ -83,7 +83,7 @@ import {
   shelfSlots,
   starSlot,
 } from './layout';
-import { SHOP_ITEMS } from '../data/shop';
+import { SHOP_DEPARTMENTS, SHOP_ITEMS } from '../data/shop';
 import { CANDLE_HEIGHT, CANDLE_WIDTH } from './candle';
 import { COOKIE_SIZE } from './cookie';
 import { fruitWidth } from './fruit';
@@ -419,6 +419,24 @@ describe('decorLayout (STEP-16)', () => {
     expect(Math.min(radio.width, radio.height)).toBeGreaterThanOrEqual(MIN_TARGET);
   });
 
+  it.each(WIDTHS)('lays the dog beside the cat, on the floor, at %i px', (width) => {
+    const { cat, dog, dogTarget } = decorLayout(width);
+    expect(dog.y).toBeGreaterThanOrEqual(FLOOR_TOP);
+    expect(dog.y).toBe(cat.y);
+    expect(separation(dog, cat)).toBeGreaterThanOrEqual(8);
+    expect(separation(dogTarget, decorLayout(width).catTarget)).toBeGreaterThanOrEqual(8);
+    expect(Math.min(dogTarget.width, dogTarget.height)).toBeGreaterThanOrEqual(MIN_TARGET);
+    expect(dogTarget.y + dogTarget.height).toBe(dog.y + dog.height);
+  });
+
+  it.each(WIDTHS)('puts the aquarium in the door before the radio at %i px', (width) => {
+    const { aquarium, radio } = decorLayout(width);
+    const panels = counterPanels(width);
+    expect(aquarium).toEqual(panels[panels.length - 2]);
+    expect(aquarium).not.toEqual(radio);
+    expect(Math.min(aquarium.width, aquarium.height)).toBeGreaterThanOrEqual(MIN_TARGET);
+  });
+
   it('takes any width the console throws at it, like kitchenLayout', () => {
     expect(decorLayout(200)).toEqual(decorLayout(1024));
     expect(decorLayout(4000)).toEqual(decorLayout(1366));
@@ -442,8 +460,7 @@ describe('shopLayout (STEP-16)', () => {
     // Six places whatever the catalogue holds today (návrh 7.3): the shelf fills up as things are
     // added instead of changing shape under the child's hands.
     expect(goods).toHaveLength(6);
-    expect(SHOP_ITEMS.length).toBeLessThanOrEqual(goods.length);
-    // 0–2 the top row left to right, 3–5 the bottom one – the order of the catalogue.
+    // 0–2 the top row left to right, 3–5 the bottom one – the order of a department.
     const [a, b, c, d] = goods;
     expect(a!.y).toBe(b!.y);
     expect(b!.y).toBe(c!.y);
@@ -506,6 +523,37 @@ describe('shopLayout (STEP-16)', () => {
     const { door, goods } = shopLayout(width);
     expect(door.y + door.height).toBe(FLOOR_TOP);
     for (const cell of goods) expect(separation(door, cell)).toBeGreaterThanOrEqual(8);
+  });
+
+  it.each(WIDTHS)('hangs one sign per department over the shelf at %i px', (width) => {
+    const { departments, goods, boards, door, stars } = shopLayout(width);
+    expect(departments).toHaveLength(SHOP_DEPARTMENTS.length);
+    for (const sign of departments) {
+      expect(inside(sign, width)).toBe(true);
+      expect(Math.min(sign.width, sign.height)).toBeGreaterThanOrEqual(MIN_TARGET);
+      expect(sign.y).toBe(departments[0]!.y);
+    }
+    for (const [index, sign] of departments.entries()) {
+      if (index > 0) expect(sign.x).toBeGreaterThan(departments[index - 1]!.x);
+    }
+    const around = [...departments, ...goods, ...boards, door, stars];
+    const tight = departments.flatMap((a, index) =>
+      around
+        .filter((b) => b !== a && !departments.slice(0, index).includes(b))
+        .filter((b) => separation(a, b) < 8)
+        .map((b) => `${a.x}/${b.x},${b.y}`),
+    );
+    expect(tight).toEqual([]);
+    const first = departments[0]!;
+    const last = departments[departments.length - 1]!;
+    const signsCentre = (first.x + last.x + last.width) / 2;
+    expect(
+      Math.abs(signsCentre - (goods[0]!.x + goods[2]!.x + goods[2]!.width) / 2),
+    ).toBeLessThanOrEqual(1);
+  });
+
+  it('puts the signs at the known places at 1024 px', () => {
+    expect(shopLayout(1024).departments.map((sign) => sign.x)).toEqual([248, 384, 520, 656]);
   });
 
   it('takes any width the console throws at it, like kitchenLayout', () => {

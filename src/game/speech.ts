@@ -27,13 +27,14 @@ import {
   seekLine,
   shopAskLine,
   shopBoughtLine,
+  shopDepartmentLine,
   shopHelloLines,
   shopShortLine,
   starLines,
   wrongLine,
   type PraiseGender,
 } from '../data/lines.cs';
-import { SHOP_ITEMS } from '../data/shop';
+import { SHOP_DEPARTMENTS, SHOP_ITEMS, type ShopItemKind } from '../data/shop';
 import { letterWord } from './curriculum';
 import type { Settings } from './settings';
 import type { Order, OrderItem } from './orders';
@@ -290,6 +291,11 @@ export function shopShortSpeech(missing: number): readonly string[] {
   return hasLine(id) ? [id] : [];
 }
 
+/** "Tady je ovoce." – the sign of a department, said when the child taps it (STEP-32). */
+export function shopDepartmentSpeech(kind: ShopItemKind): readonly string[] {
+  return [shopDepartmentLine(kind)];
+}
+
 /** "Vítej v obchůdku!" – said as the shelf slides in, never the same one twice running. */
 export function createShopHelloPicker(options?: { readonly rng?: Rng }): LinePicker {
   return createLinePicker(shopHelloLines(), options?.rng ?? systemRng);
@@ -297,8 +303,8 @@ export function createShopHelloPicker(options?: { readonly rng?: Rng }): LinePic
 
 /**
  * Everything the shop can say, fetched when the scene is built: the greeting plus the question and
- * the confirmation of every thing on the shelf. The shelf is small – six things, twelve sentences –
- * and the child must not wait for a clip after a tap.
+ * the confirmation of every thing in the shop and the sentence of every department. The catalogue
+ * is small – a few sentences per thing – and the child must not wait for a clip after a tap.
  */
 export function shopPreload(): readonly string[] {
   const ids = new Set<string>(shopHelloLines());
@@ -306,6 +312,7 @@ export function shopPreload(): readonly string[] {
     ids.add(shopAskLine(item.id));
     ids.add(shopBoughtLine(item.id));
   }
+  for (const kind of SHOP_DEPARTMENTS) ids.add(shopDepartmentLine(kind));
   // Nothing can be short by more than the dearest thing costs, and `hasLine` keeps the loop honest
   // if a price ever climbs past the five sentences Czech has here.
   const dearest = Math.max(...SHOP_ITEMS.map((item) => item.price));

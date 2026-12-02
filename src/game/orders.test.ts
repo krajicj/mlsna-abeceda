@@ -209,6 +209,37 @@ describe('count item', () => {
     });
   });
 
+  it('may ask for a bought pear or mandarin and falls back to it when it is the only one (STEP-34)', () => {
+    for (const kind of ['pear', 'mandarin'] as const) {
+      everySeed({ index: 1, fruits: [kind], avoidFruit: kind }, (order) => {
+        const item = order.items[0];
+        if (item?.type !== 'count') throw new Error('expected a count item');
+        expect(item.fruit).toBe(kind);
+      });
+    }
+    expect(STARTER_FRUITS).not.toContain('pear');
+    expect(STARTER_FRUITS).not.toContain('mandarin');
+  });
+
+  it('serves a freshly bought fruit in the next counting order, whatever the last one was', () => {
+    everySeed(
+      { index: 1, fruits: [...STARTER_FRUITS, 'pear'], freshFruit: 'pear', avoidFruit: 'pear' },
+      (order) => {
+        const item = order.items[0];
+        if (item?.type !== 'count') throw new Error('expected a count item');
+        expect(item.fruit).toBe('pear');
+      },
+    );
+  });
+
+  it('ignores a fresh fruit that is not unlocked', () => {
+    everySeed({ index: 1, fruits: [...STARTER_FRUITS], freshFruit: 'pear' }, (order) => {
+      const item = order.items[0];
+      if (item?.type !== 'count') throw new Error('expected a count item');
+      expect(item.fruit).not.toBe('pear');
+    });
+  });
+
   it('falls back to the starting three when the caller passes nothing', () => {
     everySeed({ index: 1, fruits: [] }, (order) => {
       const item = order.items[0];

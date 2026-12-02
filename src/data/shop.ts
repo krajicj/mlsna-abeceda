@@ -23,7 +23,7 @@ export type ShopItemKind = 'fruit' | 'customer' | 'decoration' | 'product';
  * dropped in STEP-16: a 1024×768 stage has no free wall that would not clash with the order bubble,
  * the counting pills or the shelves, and something that only sits there adds nothing anyway.
  */
-export type DecorationId = 'cat' | 'radio';
+export type DecorationId = 'cat' | 'radio' | 'dog' | 'aquarium';
 
 /**
  * Every id in the catalogue, as a closed union: the table of sentences in `lines.cs.ts` is keyed
@@ -31,9 +31,17 @@ export type DecorationId = 'cat' | 'radio';
  */
 export type ShopItemId =
   | 'fruit.raspberry'
+  | 'fruit.pear'
+  | 'fruit.mandarin'
   | 'customer.frog'
+  | 'customer.fox'
+  | 'customer.hedgehog'
+  | 'customer.owl'
+  | 'customer.pig'
   | 'decor.cat'
   | 'decor.radio'
+  | 'decor.dog'
+  | 'decor.aquarium'
   | 'product.icecream'
   | 'product.pancakes';
 
@@ -64,18 +72,38 @@ export type ShopItem =
  * is the first thing she sees. Nothing here costs more than five stars: "chybí ti N hvězdiček" is
  * five whole sentences and Czech has no sixth one (rule 7).
  *
- * The shelf has six places and STEP-18 filled the last one: a seventh row would be drawn nowhere
- * and could not be bought, silently (`drawShelf()` skips a cell it has not got). A test in
- * `game/shop.test.ts` holds the catalogue to the shelf, so the milkshake of STEP-19 runs into it
- * there and not on the screen.
+ * The shelf has six places PER DEPARTMENT (STEP-32): a seventh row of one kind would be drawn
+ * nowhere and could not be bought, silently (`drawShelf()` skips a cell it has not got). A test in
+ * `game/shop.test.ts` holds every department to the shelf, so a new thing runs into the limit there
+ * and not on the screen. Within a department the order is the cheapest first.
  */
 export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'fruit.raspberry', kind: 'fruit', price: 3, label: 'maliny', unlocks: 'raspberry' },
+  { id: 'fruit.pear', kind: 'fruit', price: 3, label: 'hrušky', unlocks: 'pear' },
+  { id: 'fruit.mandarin', kind: 'fruit', price: 3, label: 'mandarinky', unlocks: 'mandarin' },
   { id: 'customer.frog', kind: 'customer', price: 5, label: 'žabka', unlocks: 'frog' },
+  { id: 'customer.fox', kind: 'customer', price: 5, label: 'liška', unlocks: 'fox' },
+  { id: 'customer.hedgehog', kind: 'customer', price: 5, label: 'ježek', unlocks: 'hedgehog' },
+  { id: 'customer.owl', kind: 'customer', price: 5, label: 'sovička', unlocks: 'owl' },
+  { id: 'customer.pig', kind: 'customer', price: 5, label: 'prasátko', unlocks: 'pig' },
   { id: 'decor.cat', kind: 'decoration', price: 5, label: 'kočička', unlocks: 'cat' },
   { id: 'decor.radio', kind: 'decoration', price: 5, label: 'rádio', unlocks: 'radio' },
+  { id: 'decor.dog', kind: 'decoration', price: 5, label: 'pejsek', unlocks: 'dog' },
+  { id: 'decor.aquarium', kind: 'decoration', price: 5, label: 'akvárium', unlocks: 'aquarium' },
   { id: 'product.icecream', kind: 'product', price: 5, label: 'zmrzlinka', unlocks: 'icecream' },
   { id: 'product.pancakes', kind: 'product', price: 5, label: 'palačinky', unlocks: 'pancakes' },
+];
+
+/**
+ * The shop is split by kind (STEP-32): this is the order of the signs over the shelf, left to
+ * right. A department IS a `ShopItemKind` – the kind already says what a row unlocks, so a second
+ * "where does it belong" field would be a second truth about the same thing.
+ */
+export const SHOP_DEPARTMENTS: readonly ShopItemKind[] = [
+  'fruit',
+  'customer',
+  'decoration',
+  'product',
 ];
 
 const BY_ID: ReadonlyMap<string, ShopItem> = new Map(SHOP_ITEMS.map((item) => [item.id, item]));

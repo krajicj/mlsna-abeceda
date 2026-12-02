@@ -3,22 +3,28 @@
  * and empty stars, the card that asks before any star is taken, and the door back to the kitchen.
  * Not a word anywhere – the price is stars to count and the answer is a big ✓ or ✗ (rule 1).
  *
- * The shelf has six places and keeps them while the catalogue is shorter: it fills up as things are
- * added. Sizes come from `art/layout.ts` and the pictures from the art modules that draw the same
+ * The shelf has six places per department and keeps them while a department is shorter: it fills up
+ * as things are added. Sizes come from `art/layout.ts` and the pictures from the art modules that draw the same
  * things elsewhere: the frog exactly as she stands at the counter, the cat as she sleeps on the
  * floor, only smaller (`fitted()`).
  */
 import { orderCheck } from './bubble';
 import {
+  aquariumSet,
   radioSet,
   sleepingCat,
+  sleepingDog,
+  AQUARIUM_HEIGHT,
+  AQUARIUM_WIDTH,
   DECOR_CAT_HEIGHT,
   DECOR_CAT_WIDTH,
+  DECOR_DOG_HEIGHT,
+  DECOR_DOG_WIDTH,
   RADIO_HEIGHT,
   RADIO_WIDTH,
 } from './decor';
 import { customerArt, CUSTOMER_HEIGHT, CUSTOMER_WIDTH } from './customers';
-import { fruit } from './fruit';
+import { fruit, fruitWidth } from './fruit';
 import { productBase } from './product';
 import {
   ANSWER_SIZE,
@@ -35,7 +41,7 @@ import {
 import { STAR_PATH } from './star';
 import { STAGE_HEIGHT } from '../stage/layout';
 import { fitted, PALETTE, stroke, svg, type Rect } from './svg';
-import type { ShopItem } from '../data/shop';
+import type { ShopItem, ShopItemKind } from '../data/shop';
 
 /** The floor of the shop, tiled exactly like the kitchen one: the same house, another room. */
 function floor(width: number): string {
@@ -197,6 +203,10 @@ export function shopGoodArt(item: ShopItem, box: Rect): string {
           return fitted(sleepingCat(), { width: DECOR_CAT_WIDTH, height: DECOR_CAT_HEIGHT }, box);
         case 'radio':
           return fitted(radioSet(), { width: RADIO_WIDTH, height: RADIO_HEIGHT }, box);
+        case 'dog':
+          return fitted(sleepingDog(), { width: DECOR_DOG_WIDTH, height: DECOR_DOG_HEIGHT }, box);
+        case 'aquarium':
+          return fitted(aquariumSet(), { width: AQUARIUM_WIDTH, height: AQUARIUM_HEIGHT }, box);
       }
     // The thing itself, empty – the ice cream on the shelf is the cone the kitchen will fill.
     case 'product':
@@ -206,4 +216,61 @@ export function shopGoodArt(item: ShopItem, box: Rect): string {
         box,
       );
   }
+}
+
+/** The star in the corner of a sign: something here can be bought right now. */
+export const DEPARTMENT_BADGE = 32;
+
+const TAB_PICTURE: Rect = { x: 0, y: 0, width: 88, height: 64 };
+const TAB_FRUIT_HEIGHT = 64;
+
+/**
+ * The picture on a sign: a starting thing of the department, so the sign shows nothing the child has
+ * not got yet. The switch has no default – a new kind without a picture does not compile.
+ */
+function departmentPicture(kind: ShopItemKind): string {
+  switch (kind) {
+    case 'fruit':
+      return `<g transform="translate(${(TAB_PICTURE.width - fruitWidth(TAB_FRUIT_HEIGHT)) / 2} 0)">${fruit('strawberry', TAB_FRUIT_HEIGHT)}</g>`;
+    case 'customer':
+      return fitted(
+        customerArt('bear'),
+        { width: CUSTOMER_WIDTH, height: CUSTOMER_HEIGHT },
+        TAB_PICTURE,
+      );
+    case 'decoration':
+      return fitted(radioSet(), { width: RADIO_WIDTH, height: RADIO_HEIGHT }, TAB_PICTURE);
+    case 'product':
+      return fitted(
+        productBase('cake'),
+        { width: PRODUCT_WIDTH, height: PRODUCT_HEIGHT },
+        TAB_PICTURE,
+      );
+  }
+}
+
+/**
+ * The sign of one department (STEP-32): a board with the picture, mint when it is the chosen one,
+ * and a star in the corner when something in it can be bought right now.
+ */
+export function shopDepartmentTab(
+  kind: ShopItemKind,
+  rect: Rect,
+  options: { readonly selected: boolean; readonly affordable: boolean },
+): string {
+  const picture = `<g transform="translate(16 16)">${departmentPicture(kind)}</g>`;
+  const badge = options.affordable
+    ? `<g transform="translate(84 0) scale(${DEPARTMENT_BADGE / 40})">` +
+      `<path d="${STAR_PATH}" fill="${PALETTE.star}" ${stroke(4)}></path></g>`
+    : '';
+  return svg({
+    viewBox: '0 0 120 96',
+    width: rect.width,
+    height: rect.height,
+    children:
+      `<rect x="4" y="4" width="112" height="88" rx="18" ` +
+      `fill="${options.selected ? PALETTE.mintLight : PALETTE.woodLight}" ${stroke(4)}></rect>` +
+      (options.selected ? picture : `<g opacity="0.6">${picture}</g>`) +
+      badge,
+  });
 }

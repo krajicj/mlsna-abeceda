@@ -1,6 +1,7 @@
 /**
  * The shop (docs/navrh-hry.md kap. 7). The child taps the star counter in the kitchen and walks in
- * here: a shelf with the six things of the catalogue, each with its price in stars – as many full
+ * here: four signs over a shelf of six places, one sign per department (fruit, animals, kitchen
+ * toys, treats), and the shelf shows the chosen department – each thing with its price in stars – as many full
  * ones as she can pay for, the rest empty to count. A tap on something she can afford brings up a
  * card with the thing, its price and a big ✓ / ✗; the narrator asks the question out loud, because
  * nothing here may be written down (rule 1).
@@ -33,17 +34,25 @@ import {
   shopBackdrop,
   shopBoard,
   shopDoor,
+  shopDepartmentTab,
   shopGoodArt,
   yesButton,
 } from '../../art/shop';
 import { starsPill } from '../../art/star';
 import type { Rect } from '../../art/svg';
-import { SHOP_ITEMS, type ShopItemId } from '../../data/shop';
-import { shopEntryOf, shopOffer, shopPriceStars, type ShopEntry } from '../../game/shop';
+import { SHOP_DEPARTMENTS, type ShopItemId, type ShopItemKind } from '../../data/shop';
+import {
+  openingDepartment,
+  shopDepartments,
+  shopEntryOf,
+  shopPriceStars,
+  type ShopEntry,
+} from '../../game/shop';
 import {
   createShopHelloPicker,
   shopAskSpeech,
   shopBoughtSpeech,
+  shopDepartmentSpeech,
   shopPreload,
   shopShortSpeech,
 } from '../../game/speech';
@@ -77,13 +86,15 @@ export const shopScene: Scene = (ctx) => {
 
   const backdrop = layer('shop-backdrop');
   const boardEls = [layer('shop-board'), layer('shop-board')];
-  const goodEls = SHOP_ITEMS.map(() => {
+  const SHELF_SIZE = shopLayout(0).goods.length;
+  const goodEls = Array.from({ length: SHELF_SIZE }, () => {
     const cell = layer('shop-good');
     const art = layer('shop-good-art');
     const price = layer('shop-good-price');
     cell.append(art, price);
     return { cell, art, price };
   });
+  const tabEls = SHOP_DEPARTMENTS.map(() => layer('shop-department'));
   const doorEl = layer('shop-door');
   const starsEl = layer('shop-stars');
   const cardEl = layer('shop-card');
@@ -97,7 +108,15 @@ export const shopScene: Scene = (ctx) => {
   const noEl = layer('shop-answer');
   noEl.innerHTML = noButton(ANSWER_SIZE);
   cardEl.append(cardBack, cardPanel, cardArt, cardPrice, yesEl, noEl);
-  el.append(backdrop, ...boardEls, ...goodEls.map((good) => good.cell), doorEl, starsEl, cardEl);
+  el.append(
+    backdrop,
+    ...boardEls,
+    ...tabEls,
+    ...goodEls.map((good) => good.cell),
+    doorEl,
+    starsEl,
+    cardEl,
+  );
 
   const motion = createMotion();
   const hello = createShopHelloPicker();
@@ -106,6 +125,8 @@ export const shopScene: Scene = (ctx) => {
   let drawnWidth = 0;
   /** What the open card is asking about; null = no card. Also the guard against a double ✓. */
   let asking: ShopItemId | null = null;
+  /** The chosen department; only in memory, so every visit opens on `openingDepartment()`. */
+  let department: ShopItemKind = openingDepartment(ctx.session.save.stars);
 
   ctx.voice.preload(shopPreload());
 
@@ -149,13 +170,21 @@ export const shopScene: Scene = (ctx) => {
       .join('');
   }
 
-  /** The whole shelf: the pictures, the prices and the balance – everything a purchase changes. */
+  function currentEntries(): readonly ShopEntry[] {
+    return (
+      shopDepartments(ctx.session.save.stars).find((entry) => entry.kind === department)?.entries ??
+      []
+    );
+  }
+
+  /** The shelf of the chosen department: the pictures and the prices; unused cells stay hidden. */
   function drawShelf(): void {
-    const offer = shopOffer(ctx.session.save.stars);
-    for (const [index, entry] of offer.entries()) {
-      const good = goodEls[index];
+    const entries = currentEntries();
+    for (const [index, good] of goodEls.entries()) {
+      const entry = entries[index];
       const cell = layout.goods[index];
-      if (!good || !cell) continue;
+      good.cell.hidden = !entry || !cell;
+      if (!entry || !cell) continue;
       place(good.cell, cell);
       const picture = shopGoodPicture(cell);
       place(good.art, { x: 0, y: 0, width: picture.width, height: picture.height });
@@ -167,6 +196,21 @@ export const shopScene: Scene = (ctx) => {
         height: cell.height - picture.height,
       });
       drawPrice(good.price, entry, cell);
+    }
+  }
+
+  /** The four signs: the chosen one is mint, a star means something here can be bought now. */
+  function drawTabs(): void {
+    const departments = shopDepartments(ctx.session.save.stars);
+    for (const [index, tabEl] of tabEls.entries()) {
+      const rect = layout.departments[index];
+      const entry = departments[index];
+      if (!rect || !entry) continue;
+      place(tabEl, rect);
+      tabEl.innerHTML = shopDepartmentTab(entry.kind, rect, {
+        selected: entry.kind === department,
+        affordable: entry.hasAffordable,
+      });
     }
   }
 
@@ -186,6 +230,7 @@ export const shopScene: Scene = (ctx) => {
     doorEl.innerHTML = shopDoor(layout.door);
     place(starsEl, layout.stars);
     drawStars();
+    drawTabs();
     drawShelf();
     drawCard();
   }
@@ -257,10 +302,29 @@ export const shopScene: Scene = (ctx) => {
     );
   }
 
+  /** A tap on a sign: the narrator says where we are and the shelf switches to that department. */
+  function tapTab(index: number): void {
+    if (asking !== null) return;
+    const kind = SHOP_DEPARTMENTS[index];
+    if (!kind) return;
+    ctx.voice.say(shopDepartmentSpeech(kind));
+    if (kind === department) return; // she may only be unsure where she is: say it again, change nothing
+    department = kind;
+    drawTabs();
+    drawShelf();
+    for (const good of goodEls) {
+      if (good.cell.hidden) continue;
+      motion.animate(good.cell, [{ opacity: 0 }, { opacity: 1 }], {
+        duration: 180,
+        easing: 'ease-out',
+      });
+    }
+  }
+
   /** The three answers to a tap on the shelf: it is hers, it is too dear, or the card asks. */
   function tapGood(index: number): void {
     if (asking !== null) return; // the card is up; the layer over the shelf catches the tap anyway
-    const item = SHOP_ITEMS[index];
+    const item = currentEntries()[index]?.item;
     if (!item) return;
     const entry = shopEntryOf(ctx.session.save.stars, item.id);
     if (!entry) return; // not in the catalogue – cannot happen, but it must not throw either
@@ -292,6 +356,7 @@ export const shopScene: Scene = (ctx) => {
     ctx.sfx.play('shop.buy');
     ctx.voice.say(shopBoughtSpeech(id));
     drawShelf();
+    drawTabs();
     drawStars({ pop: true });
   }
 
@@ -302,6 +367,7 @@ export const shopScene: Scene = (ctx) => {
     });
   }
 
+  for (const [index, tabEl] of tabEls.entries()) tap(tabEl, () => tapTab(index));
   for (const [index, good] of goodEls.entries()) tap(good.cell, () => tapGood(index));
   tap(yesEl, () => buy());
   tap(noEl, () => closeCard());

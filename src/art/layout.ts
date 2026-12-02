@@ -6,11 +6,12 @@
 import { STAGE_HEIGHT, STAGE_MAX_WIDTH, STAGE_MIN_WIDTH } from '../stage/layout';
 import { CANDLE_HEIGHT, CANDLE_WIDTH } from './candle';
 import { COOKIE_SIZE } from './cookie';
-import { DECOR_CAT_HEIGHT, DECOR_CAT_WIDTH } from './decor';
+import { DECOR_CAT_HEIGHT, DECOR_CAT_WIDTH, DECOR_DOG_HEIGHT, DECOR_DOG_WIDTH } from './decor';
 import { fruitWidth } from './fruit';
 import { FLAG_HEIGHT, FLAG_WIDTH, ICECREAM_HEIGHT, WAFER_SIZE } from './icecream';
 import { CHOCOLATE_SIZE, SIGN_HEIGHT, SIGN_WIDTH } from './pancakes';
 import type { ProductId } from '../data/products';
+import { SHOP_DEPARTMENTS } from '../data/shop';
 import type { Rect } from './svg';
 
 export const SHELF_ITEM_WIDTH = 96; // ≥ 88 (CLAUDE.md, rule 3)
@@ -659,7 +660,12 @@ export const GOOD_PICTURE_HEIGHT = 140;
 export const GOOD_PRICE_HEIGHT = 32;
 export const GOOD_HEIGHT = GOOD_PICTURE_HEIGHT + GOOD_PRICE_HEIGHT;
 export const GOOD_GAP = 36;
-export const GOOD_COLUMNS = 3; // 3 columns × 2 rows = the six rows of the catalogue
+export const GOOD_COLUMNS = 3; // 3 columns × 2 rows = the six places of a department
+/** The signs of the departments over the shelf (STEP-32); 96 ≥ 88 (rule 3). */
+export const DEPARTMENT_TAB_WIDTH = 120;
+export const DEPARTMENT_TAB_HEIGHT = 96;
+export const DEPARTMENT_TAB_GAP = 16;
+export const DEPARTMENT_TAB_TOP = 24;
 export const PRICE_STAR = 26;
 export const PRICE_STAR_GAP = 6;
 /** The door back to the kitchen; it stands on the floor on the left (bottom edge = `FLOOR_TOP`). */
@@ -682,10 +688,12 @@ export interface ShopLayout {
   /** The two boards, the top one first; each is `SHOP_BOARD_OVERHANG` wider than its row. */
   readonly boards: readonly Rect[];
   /**
-   * Six cells (the picture with the price strip under it); the whole cell is the target. The order
-   * is `SHOP_ITEMS` read by rows: 0–2 the top row left to right, 3–5 the bottom one.
+   * Six cells (the picture with the price strip under it); the whole cell is the target. They hold
+   * the chosen department, read by rows: 0–2 the top row left to right, 3–5 the bottom one.
    */
   readonly goods: readonly Rect[];
+  /** The signs over the shelf, one per SHOP_DEPARTMENTS item, left to right; each one is the target. */
+  readonly departments: readonly Rect[];
   /** The question card in the middle of the stage. */
   readonly card: Rect;
   readonly yes: Rect;
@@ -722,6 +730,18 @@ export function shopLayout(stageWidth: number): ShopLayout {
     goods: SHOP_ROWS.flatMap((top) =>
       columns.map((x) => ({ x, y: top, width: GOOD_WIDTH, height: GOOD_HEIGHT })),
     ),
+    departments: centeredRow(
+      0,
+      width,
+      SHOP_DEPARTMENTS.length,
+      DEPARTMENT_TAB_WIDTH,
+      DEPARTMENT_TAB_GAP,
+    ).map((x) => ({
+      x,
+      y: DEPARTMENT_TAB_TOP,
+      width: DEPARTMENT_TAB_WIDTH,
+      height: DEPARTMENT_TAB_HEIGHT,
+    })),
     card,
     yes: { x: card.x + ANSWER_MARGIN, y: answerY, width: ANSWER_SIZE, height: ANSWER_SIZE },
     no: {
@@ -768,6 +788,8 @@ export const CAT_MARGIN_X = 32;
 export const CAT_MARGIN_Y = 8;
 /** The drawing is 68 px tall; the target grows upwards to the 88 px of rule 3. */
 const CAT_TARGET_HEIGHT = 88;
+/** Space between the cat and the dog asleep beside her. */
+export const DOG_GAP = 24;
 
 export interface DecorLayout {
   /** Where the cat is drawn: bottom right, on the floor. */
@@ -776,6 +798,12 @@ export interface DecorLayout {
   readonly catTarget: Rect;
   /** The last door of the counter front; the radio stands in the opening and IS the target. */
   readonly radio: Rect;
+  /** The dog (STEP-35): on the floor, `DOG_GAP` to the left of the cat, same line and height. */
+  readonly dog: Rect;
+  /** His target: the same box grown up to 88 px, like the cat's. */
+  readonly dogTarget: Rect;
+  /** The next to last door of the counter front; the aquarium stands in it and IS the target. */
+  readonly aquarium: Rect;
 }
 
 /** Pure: stage width → the boxes of the bought things. Clamps the width like `kitchenLayout()`. */
@@ -789,6 +817,13 @@ export function decorLayout(stageWidth: number): DecorLayout {
     height: DECOR_CAT_HEIGHT,
   };
   const radio = panels[panels.length - 1] ?? panels[0]!;
+  const aquarium = panels[panels.length - 2] ?? panels[0]!;
+  const dog: Rect = {
+    x: cat.x - DOG_GAP - DECOR_DOG_WIDTH,
+    y: STAGE_HEIGHT - CAT_MARGIN_Y - DECOR_DOG_HEIGHT,
+    width: DECOR_DOG_WIDTH,
+    height: DECOR_DOG_HEIGHT,
+  };
   return {
     cat,
     catTarget: {
@@ -798,5 +833,13 @@ export function decorLayout(stageWidth: number): DecorLayout {
       height: CAT_TARGET_HEIGHT,
     },
     radio,
+    dog,
+    dogTarget: {
+      x: dog.x,
+      y: dog.y + dog.height - CAT_TARGET_HEIGHT,
+      width: dog.width,
+      height: CAT_TARGET_HEIGHT,
+    },
+    aquarium,
   };
 }

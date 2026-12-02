@@ -1,7 +1,7 @@
 /**
  * The fruit the kitchen counts (docs/navrh-hry.md ch. 5.6). The strawberry is the `strawberry`
  * group of the design canvas; the blueberry and the cherry are not on the canvas and were drawn
- * for STEP-05 in the same key, the raspberry for STEP-15 (it is bought in the shop). All of them
+ * for STEP-05 in the same key, the raspberry for STEP-15 and the pear and mandarin for STEP-34 (bought in the shop). All of them
  * share one drawing box, so the bowl, the cake and the flight animation can swap them without
  * moving anything.
  */
@@ -64,7 +64,31 @@ const raspberry = `
   <circle cx="20" cy="13" r="2" fill="${PALETTE.raspberryLight}"></circle>
 `;
 
-const SHAPES: Readonly<Record<FruitKind, string>> = { strawberry, blueberry, cherry, raspberry };
+/** A teardrop, narrow at the stem: the one fruit that is wider at the bottom than at the top. */
+const pear = `
+  <path d="M20 8 Q22 0 28 -4" fill="none" stroke="${PALETTE.stem}" stroke-width="3.5" stroke-linecap="round"></path>
+  <ellipse cx="26" cy="-1" rx="7" ry="3.2" transform="rotate(-25 26 -1)" fill="${PALETTE.leaf}" ${stroke(2.5)}></ellipse>
+  <path d="M20 6 C28 6 28 18 33 28 C37 36 31 45 20 45 C9 45 3 36 7 28 C12 18 12 6 20 6 Z" fill="${PALETTE.pear}" ${stroke(3.5)}></path>
+  <ellipse cx="13" cy="33" rx="3.5" ry="6" transform="rotate(15 13 33)" fill="${PALETTE.pearDark}" fill-opacity="0.45"></ellipse>
+`;
+
+/** Flattened and round with a dimple where the stem was and one leaf – a small orange. */
+const mandarin = `
+  <path d="M20 12 V8" fill="none" stroke="${PALETTE.stem}" stroke-width="3" stroke-linecap="round"></path>
+  <ellipse cx="27" cy="8" rx="7" ry="3.5" transform="rotate(-20 27 8)" fill="${PALETTE.leaf}" ${stroke(2.5)}></ellipse>
+  <ellipse cx="20" cy="29" rx="18" ry="15" fill="${PALETTE.mandarin}" ${stroke(3.5)}></ellipse>
+  <circle cx="20" cy="15" r="3" fill="${PALETTE.stem}" ${stroke(2)}></circle>
+  <ellipse cx="12" cy="26" rx="4" ry="2.8" transform="rotate(-25 12 26)" fill="${PALETTE.mandarinLight}"></ellipse>
+`;
+
+const SHAPES: Readonly<Record<FruitKind, string>> = {
+  strawberry,
+  blueberry,
+  cherry,
+  raspberry,
+  pear,
+  mandarin,
+};
 
 /** Width of a fruit of the given height – the drawing is never stretched. */
 export function fruitWidth(height: number): number {

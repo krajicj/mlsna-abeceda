@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BASE_LETTERS, FRUITS, LETTER_WORDS, ROLE_WORDS } from './curriculum.ts';
-import { SHOP_ITEMS } from './shop.ts';
+import { SHOP_DEPARTMENTS, SHOP_ITEMS } from './shop.ts';
 import {
   CASTING_LINES,
   countAloudLine,
@@ -22,6 +22,7 @@ import {
   seekLine,
   shopAskLine,
   shopBoughtLine,
+  shopDepartmentLine,
   shopHelloLines,
   shopShortLine,
   starLines,
@@ -52,10 +53,13 @@ describe('manifest of voice lines', () => {
     // its own order sentences, 2 for the shop, 1 for "Zmrzlinka je hotová!"; the 30 scoop
     // sentences were generated and then dropped when the ice cream stopped being counted onto),
     // +67 for the pancakes in STEP-18 on the very same count – they are counted onto, but what is
-    // counted is fruit, so they need no counting sentences of their own.
+    // counted is fruit, so they need no counting sentences of their own, +4 in STEP-32 for the
+    // signs of the shop departments, +8 in STEP-33 for the four new animals (an ask and a bought
+    // sentence each), +64 in STEP-34 for the pear and the mandarin (30 counting sentences each
+    // and an ask and a bought one), +4 in STEP-35 for the dog and the aquarium.
     // Adding lines means paying for them and regenerating – the number is here so that cost is a
     // conscious edit, not a surprise.
-    expect(LINES).toHaveLength(500);
+    expect(LINES).toHaveLength(580);
   });
 
   it('has unique ids usable as file names', () => {
@@ -275,6 +279,12 @@ describe('manifest of voice lines', () => {
     // Nothing costs more than five, so the sixth sentence is not paid for and stays silent.
     expect(hasLine(shopShortLine(6))).toBe(false);
     expect(hasLine(shopShortLine(0))).toBe(false);
+  });
+
+  it('has a sentence for the sign of every shop department (STEP-32)', () => {
+    for (const kind of SHOP_DEPARTMENTS) expect(hasLine(shopDepartmentLine(kind)), kind).toBe(true);
+    expect(shopDepartmentLine('fruit')).toBe('shop.department.fruit');
+    expect(textOf('shop.department.customer')).toBe('Tady jsou zvířátka.');
   });
 
   it('greets the child in the shop (STEP-15)', () => {

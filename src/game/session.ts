@@ -17,6 +17,7 @@ import {
 } from './progress';
 import type { Rng } from './rng';
 import { readSave, writeSave, type SaveData, type StorageLike } from './save';
+import { shopItem } from '../data/shop';
 import { buyShopItem, unlockedCustomers, unlockedFruits, unlockedProducts } from './shop';
 import type { FruitKind } from '../data/curriculum';
 import type { ProductId } from '../data/products';
@@ -65,6 +66,8 @@ export function createSession(
    */
   const last: Record<TrackName, string | null> = { numbers: null, letters: null };
   let lastFruit: FruitKind | null = null;
+  /** A fruit bought in the shop waits here until a counting order has used it. */
+  let freshFruit: FruitKind | null = null;
   /** What was made last; the generator avoids it while there is more than one thing to make. */
   let lastProduct: ProductId | null = null;
   /**
@@ -81,7 +84,10 @@ export function createSession(
     lastProduct = order.product;
     for (const item of order.items) {
       last[trackOf(item)] = elementOf(item);
-      if (item.type === 'count') lastFruit = item.fruit;
+      if (item.type === 'count') {
+        lastFruit = item.fruit;
+        if (item.fruit === freshFruit) freshFruit = null;
+      }
     }
   }
 
@@ -94,6 +100,7 @@ export function createSession(
       avoid: [last.numbers, last.letters].filter((element): element is string => element !== null),
       avoidFruit: lastFruit,
       fruits: unlockedFruits(save.stars),
+      freshFruit,
       // Read at every order, not once: the ice cream bought in the shop can be asked for by the
       // very next customer, without a reload (the same rule the fruit follows).
       products: unlockedProducts(save.stars),
@@ -169,7 +176,13 @@ export function createSession(
       // moment the queue is built – so the queue is built again. That resets its fairness (who
       // has already been round this time), which is a fair price for the frog walking in during
       // the same sitting she was bought in.
-      customers = createCustomerQueue({ available: unlockedCustomers(save.stars), rng });
+      const bought = shopItem(id);
+      customers = createCustomerQueue({
+        available: unlockedCustomers(save.stars),
+        first: bought?.kind === 'customer' ? bought.unlocks : undefined,
+        rng,
+      });
+      if (bought?.kind === 'fruit') freshFruit = bought.unlocks;
       return true;
     },
   };

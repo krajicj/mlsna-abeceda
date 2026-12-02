@@ -113,6 +113,46 @@ export const SFX: readonly SoundEffect[] = [
     prompt: 'happy cartoon frog gulp and short croak, satisfied, clean, no music',
     durationSeconds: 1.0,
   },
+  {
+    id: 'customer.fox.hello',
+    prompt: 'short sharp cartoon fox yip, single bark, clean, no words',
+    durationSeconds: 0.9,
+  },
+  {
+    id: 'customer.fox.yum',
+    prompt: 'happy cartoon fox contented whimper, short, clean, no words',
+    durationSeconds: 1.0,
+  },
+  {
+    id: 'customer.hedgehog.hello',
+    prompt: 'short cartoon hedgehog snuffle and snort, clean, no words',
+    durationSeconds: 0.9,
+  },
+  {
+    id: 'customer.hedgehog.yum',
+    prompt: 'happy cartoon hedgehog contented grumble, short, clean, no words',
+    durationSeconds: 1.0,
+  },
+  {
+    id: 'customer.owl.hello',
+    prompt: 'soft cartoon owl hoot, single, clean, no words',
+    durationSeconds: 0.9,
+  },
+  {
+    id: 'customer.owl.yum',
+    prompt: 'happy cartoon owl soft contented hoot, short, clean, no words',
+    durationSeconds: 1.0,
+  },
+  {
+    id: 'customer.pig.hello',
+    prompt: 'short cartoon piglet oink, clean, no words',
+    durationSeconds: 0.9,
+  },
+  {
+    id: 'customer.pig.yum',
+    prompt: 'happy cartoon piglet contented grunting, short, clean, no words',
+    durationSeconds: 1.0,
+  },
   // The two sounds of the shop are used by the shelf in STEP-16; they are generated here so the
   // author runs the generator (and pays for it) once, not twice.
   {
@@ -132,6 +172,17 @@ export const SFX: readonly SoundEffect[] = [
     prompt:
       'short cheerful toy music box melody, few notes, warm, cartoon kitchen radio, clean ending',
     durationSeconds: 2.0,
+  },
+  // The dog and the aquarium bought in the shop (STEP-35); toys, so no words.
+  {
+    id: 'decor.dog.bark',
+    prompt: 'short happy cartoon dog bark, single woof, clean, no music',
+    durationSeconds: 0.8,
+  },
+  {
+    id: 'decor.aquarium.bubble',
+    prompt: 'gentle water bubbling in a small aquarium, soft, clean, no music',
+    durationSeconds: 1.5,
   },
 ];
 

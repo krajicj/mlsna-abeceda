@@ -3,10 +3,12 @@ import { shopLayout } from '../art/layout';
 import { FRUITS, STARTER_FRUITS } from '../data/curriculum';
 import { CUSTOMERS, STARTER_CUSTOMERS } from '../data/customers';
 import { PRODUCTS, STARTER_PRODUCT } from '../data/products';
-import { SHOP_ITEMS, shopItem } from '../data/shop';
+import { SHOP_DEPARTMENTS, SHOP_ITEMS, shopItem } from '../data/shop';
 import {
   buyShopItem,
+  openingDepartment,
   ownedDecorations,
+  shopDepartments,
   shopEntryOf,
   shopOffer,
   shopPriceStars,
@@ -16,7 +18,7 @@ import {
 } from './shop';
 import { starBalance, type StarsState } from './stars';
 
-const DECORATIONS: readonly string[] = ['cat', 'radio'];
+const DECORATIONS: readonly string[] = ['cat', 'radio', 'dog', 'aquarium'];
 /** Whatever is not bought is derived from what is: the record only ever holds purchases. */
 function stars(earned: number, purchases: Record<string, number> = {}): StarsState {
   return { earned, purchases };
@@ -44,9 +46,18 @@ describe('shop catalogue', () => {
     }
   });
 
-  it('offers the cheapest things first', () => {
-    const prices = SHOP_ITEMS.map((item) => item.price);
-    expect(prices).toEqual([...prices].sort((a, b) => a - b));
+  it('offers the cheapest things first within every department', () => {
+    for (const department of shopDepartments(stars(0))) {
+      const prices = department.entries.map((entry) => entry.item.price);
+      expect(prices, department.kind).toEqual([...prices].sort((a, b) => a - b));
+    }
+  });
+
+  it('lists every kind of the catalogue as a department exactly once, and sells in each', () => {
+    expect([...SHOP_DEPARTMENTS].sort()).toEqual(
+      [...new Set(SHOP_ITEMS.map((i) => i.kind))].sort(),
+    );
+    expect(new Set(SHOP_DEPARTMENTS).size).toBe(SHOP_DEPARTMENTS.length);
   });
 
   it('unlocks something that really exists in the game', () => {
@@ -281,10 +292,141 @@ describe('unlockedProducts (STEP-17)', () => {
     expect(unlockedProducts(stars(0, all))).toEqual(['cake', 'icecream', 'pancakes']);
   });
 
-  it('keeps the catalogue inside the shelf of the shop (STEP-18)', () => {
-    // `drawShelf()` reads `layout.goods[index]` and SKIPS a row it has no cell for: a seventh item
-    // would be invisible and unbuyable, and nothing would throw. The milkshake of STEP-19 is meant
-    // to run into this line, not into a silent hole on the shelf.
-    expect(SHOP_ITEMS.length).toBeLessThanOrEqual(shopLayout(1024).goods.length);
+  it('keeps every department inside the shelf of the shop', () => {
+    // `drawShelf()` reads `layout.goods[index]` and hides a row it has no cell for: a seventh item
+    // of one kind would be invisible and unbuyable, and nothing would throw. A new thing runs into
+    // this line, not into a silent hole on the shelf.
+    for (const department of shopDepartments(stars(0))) {
+      expect(department.entries.length, department.kind).toBeLessThanOrEqual(
+        shopLayout(1024).goods.length,
+      );
+    }
+  });
+});
+
+describe('shopDepartments (STEP-32)', () => {
+  const allFruit = { 'fruit.raspberry': 3, 'fruit.pear': 3, 'fruit.mandarin': 3 };
+  const layout = (earned: number, purchases: Record<string, number> = {}) =>
+    shopDepartments(stars(earned, purchases)).map((d) => [d.kind, d.hasAffordable]);
+
+  it('follows SHOP_DEPARTMENTS and holds every row of the offer once, in catalogue order', () => {
+    const departments = shopDepartments(stars(0));
+    expect(departments.map((d) => d.kind)).toEqual([...SHOP_DEPARTMENTS]);
+    const ids = departments.flatMap((d) => d.entries.map((e) => e.item.id));
+    expect([...ids].sort()).toEqual(
+      shopOffer(stars(0))
+        .map((e) => e.item.id)
+        .sort(),
+    );
+    for (const department of departments) {
+      const inCatalogue = SHOP_ITEMS.filter((i) => i.kind === department.kind).map((i) => i.id);
+      expect(department.entries.map((e) => e.item.id)).toEqual(inCatalogue);
+    }
+  });
+
+  it('puts the star on a department only where something can be bought now', () => {
+    expect(layout(0)).toEqual([
+      ['fruit', false],
+      ['customer', false],
+      ['decoration', false],
+      ['product', false],
+    ]);
+    expect(layout(4)).toEqual([
+      ['fruit', true],
+      ['customer', false],
+      ['decoration', false],
+      ['product', false],
+    ]);
+    expect(layout(14, allFruit)).toEqual([
+      ['fruit', false],
+      ['customer', true],
+      ['decoration', true],
+      ['product', true],
+    ]);
+    const everything = Object.fromEntries(SHOP_ITEMS.map((item) => [item.id, item.price]));
+    expect(layout(99, everything).every(([, star]) => star === false)).toBe(true);
+  });
+
+  it('ignores a purchase key that is in no catalogue', () => {
+    // The unknown purchase is not an owned row, so no department changes shape because of it.
+    const strange = shopDepartments(stars(4, { 'fruit.banana': 0, toString: 0 }));
+    expect(strange.map((d) => d.entries.map((e) => e.state))).toEqual(
+      shopDepartments(stars(4)).map((d) => d.entries.map((e) => e.state)),
+    );
+  });
+});
+
+describe('the kitchen toys department (STEP-35)', () => {
+  it('holds the cat, the radio, the dog and the aquarium, in the order of the catalogue', () => {
+    const toys = shopDepartments(stars(0)).find((d) => d.kind === 'decoration');
+    expect(toys?.entries.map((e) => e.item.id)).toEqual([
+      'decor.cat',
+      'decor.radio',
+      'decor.dog',
+      'decor.aquarium',
+    ]);
+    expect(ownedDecorations(stars(9, { 'decor.dog': 5 }))).toEqual(['dog']);
+  });
+});
+
+describe('the fruit department (STEP-34)', () => {
+  it('holds the raspberry, the pear and the mandarin, three empty stars each at zero', () => {
+    const fruit = shopDepartments(stars(0))[0];
+    expect(fruit?.kind).toBe('fruit');
+    expect(fruit?.entries.map((e) => e.item.id)).toEqual([
+      'fruit.raspberry',
+      'fruit.pear',
+      'fruit.mandarin',
+    ]);
+    for (const entry of fruit?.entries ?? []) {
+      expect(shopPriceStars(entry)).toEqual({ filled: 0, empty: 3 });
+    }
+  });
+
+  it('is one star short with two stars and unlocks the fruit once bought', () => {
+    expect(shopEntryOf(stars(2), 'fruit.pear')).toMatchObject({ state: 'short', missing: 1 });
+    const bought = buyShopItem(stars(3), 'fruit.pear');
+    expect(bought?.purchases).toEqual({ 'fruit.pear': 3 });
+    expect(unlockedFruits(bought!)).toContain('pear');
+    expect(buyShopItem(bought!, 'fruit.pear')).toBeNull();
+  });
+});
+
+describe('the animals department (STEP-33)', () => {
+  it('holds the frog and the four new animals in that order', () => {
+    const customers = shopDepartments(stars(0)).find((d) => d.kind === 'customer');
+    expect(customers?.entries.map((e) => e.item.id)).toEqual([
+      'customer.frog',
+      'customer.fox',
+      'customer.hedgehog',
+      'customer.owl',
+      'customer.pig',
+    ]);
+  });
+
+  it('is one star short with four stars and refuses a second purchase', () => {
+    expect(shopEntryOf(stars(4), 'customer.fox')).toMatchObject({ state: 'short', missing: 1 });
+    expect(buyShopItem(stars(9, { 'customer.fox': 5 }), 'customer.fox')).toBeNull();
+  });
+});
+
+const ALL_FRUIT = { 'fruit.raspberry': 3, 'fruit.pear': 3, 'fruit.mandarin': 3 };
+
+describe('openingDepartment (STEP-32)', () => {
+  it('opens on the first department with something affordable', () => {
+    expect(openingDepartment(stars(4))).toBe('fruit');
+    expect(openingDepartment(stars(14, ALL_FRUIT))).toBe('customer');
+  });
+
+  it('opens on the first with something not owned when nothing is affordable', () => {
+    expect(openingDepartment(stars(0))).toBe('fruit');
+    expect(
+      openingDepartment(stars(0, { 'fruit.raspberry': 0, 'fruit.pear': 0, 'fruit.mandarin': 0 })),
+    ).toBe('customer');
+  });
+
+  it('opens on the first department when everything is owned', () => {
+    const everything = Object.fromEntries(SHOP_ITEMS.map((item) => [item.id, item.price]));
+    expect(openingDepartment(stars(99, everything))).toBe(SHOP_DEPARTMENTS[0]);
   });
 });

@@ -21,7 +21,7 @@ import {
   type Letter,
 } from './curriculum.ts';
 import { PRODUCTS, productOf, type ProductId } from './products.ts';
-import { SHOP_ITEMS, type ShopItemId } from './shop.ts';
+import { SHOP_DEPARTMENTS, SHOP_ITEMS, type ShopItemId, type ShopItemKind } from './shop.ts';
 
 /** Who says the line. STEP-10 adds 'animal' for the customers. */
 export type VoiceRole = 'narrator';
@@ -152,6 +152,8 @@ const FRUIT_FORMS: Readonly<
   blueberry: { one: 'jednu borůvku', few: 'borůvky', many: 'borůvek' },
   cherry: { one: 'jednu třešeň', few: 'třešně', many: 'třešní' },
   raspberry: { one: 'jednu malinu', few: 'maliny', many: 'malin' },
+  pear: { one: 'jednu hrušku', few: 'hrušky', many: 'hrušek' },
+  mandarin: { one: 'jednu mandarinku', few: 'mandarinky', many: 'mandarinek' },
 };
 
 /**
@@ -249,9 +251,33 @@ const SHOP_TEXTS: Readonly<Record<ShopItemId, { readonly ask: string; readonly b
       ask: 'Chceš koupit maliny za tři hvězdičky?',
       bought: 'Maliny jsou tvoje!',
     },
+    'fruit.pear': {
+      ask: 'Chceš koupit hrušky za tři hvězdičky?',
+      bought: 'Hrušky jsou tvoje!',
+    },
+    'fruit.mandarin': {
+      ask: 'Chceš koupit mandarinky za tři hvězdičky?',
+      bought: 'Mandarinky jsou tvoje!',
+    },
     'customer.frog': {
       ask: 'Chceš pozvat žabku za pět hvězdiček?',
       bought: 'Žabka přijde na návštěvu!',
+    },
+    'customer.fox': {
+      ask: 'Chceš pozvat lišku za pět hvězdiček?',
+      bought: 'Liška přijde na návštěvu!',
+    },
+    'customer.hedgehog': {
+      ask: 'Chceš pozvat ježka za pět hvězdiček?',
+      bought: 'Ježek přijde na návštěvu!',
+    },
+    'customer.owl': {
+      ask: 'Chceš pozvat sovičku za pět hvězdiček?',
+      bought: 'Sovička přijde na návštěvu!',
+    },
+    'customer.pig': {
+      ask: 'Chceš pozvat prasátko za pět hvězdiček?',
+      bought: 'Prasátko přijde na návštěvu!',
     },
     'decor.cat': {
       ask: 'Chceš koupit kočičku za pět hvězdiček?',
@@ -260,6 +286,14 @@ const SHOP_TEXTS: Readonly<Record<ShopItemId, { readonly ask: string; readonly b
     'decor.radio': {
       ask: 'Chceš koupit rádio za pět hvězdiček?',
       bought: 'Rádio je tvoje!',
+    },
+    'decor.dog': {
+      ask: 'Chceš koupit pejska za pět hvězdiček?',
+      bought: 'Pejsek je tvůj!',
+    },
+    'decor.aquarium': {
+      ask: 'Chceš koupit akvárium s rybičkou za pět hvězdiček?',
+      bought: 'Akvárium je tvoje!',
     },
     'product.icecream': {
       ask: 'Chceš koupit zmrzlinku za pět hvězdiček?',
@@ -283,6 +317,17 @@ const SHOP_SHORT: readonly string[] = [
   'Chybí ti čtyři hvězdičky.',
   'Chybí ti pět hvězdiček.',
 ];
+
+/**
+ * The sign over each department (STEP-32), said when the child taps it. Keyed by `ShopItemKind`, so
+ * a new kind of goods does not compile until its department has a sentence.
+ */
+const SHOP_DEPARTMENT_TEXTS: Readonly<Record<ShopItemKind, string>> = {
+  fruit: 'Tady je ovoce.',
+  customer: 'Tady jsou zvířátka.',
+  decoration: 'Tady jsou hračky do kuchyně.',
+  product: 'Tady jsou nové dobroty.',
+};
 
 /** The shop opens (STEP-16); said once, while the shelf slides in. */
 const SHOP_HELLO: readonly string[] = ['Vítej v obchůdku!', 'Co si dneska koupíme?'];
@@ -448,6 +493,10 @@ export function shopShortLine(missing: number): string {
   return `shop.short.${missing}`;
 }
 
+export function shopDepartmentLine(kind: string): string {
+  return `shop.department.${kind}`;
+}
+
 export function shopHelloLines(): readonly string[] {
   return SHOP_HELLO.map((_, index) => `shop.hello.${index + 1}`);
 }
@@ -541,6 +590,7 @@ for (const item of SHOP_ITEMS) {
 }
 for (const [index, text] of SHOP_SHORT.entries()) add(shopShortLine(index + 1), text);
 for (const [index, text] of SHOP_HELLO.entries()) add(`shop.hello.${index + 1}`, text);
+for (const kind of SHOP_DEPARTMENTS) add(shopDepartmentLine(kind), SHOP_DEPARTMENT_TEXTS[kind]);
 add(OPEN_LINE, OPEN_TEXT);
 add(TURN_LINE, TURN_TEXT);
 

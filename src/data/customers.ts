@@ -10,7 +10,7 @@
  * CAREFUL: read by plain Node too (type stripping), so this file stays import-free - the same rule
  * as curriculum.ts and sfx.ts.
  */
-export type CustomerId = 'bear' | 'rabbit' | 'cat' | 'frog';
+export type CustomerId = 'bear' | 'rabbit' | 'cat' | 'frog' | 'fox' | 'hedgehog' | 'owl' | 'pig';
 
 export interface Customer {
   readonly id: CustomerId;
@@ -29,6 +29,11 @@ export const CUSTOMERS: Readonly<Record<CustomerId, Customer>> = {
   cat: { id: 'cat', label: 'kočička', mouth: { x: 0.5, y: 0.488 } },
   /** Bought in the shop for five stars (STEP-15); a wide mouth sits higher than a muzzle. */
   frog: { id: 'frog', label: 'žabka', mouth: { x: 0.5, y: 0.472 } },
+  /** The four animals of STEP-33, bought for five stars each. */
+  fox: { id: 'fox', label: 'liška', mouth: { x: 0.5, y: 0.55 } },
+  hedgehog: { id: 'hedgehog', label: 'ježek', mouth: { x: 0.5, y: 0.55 } },
+  owl: { id: 'owl', label: 'sovička', mouth: { x: 0.5, y: 0.5 } },
+  pig: { id: 'pig', label: 'prasátko', mouth: { x: 0.5, y: 0.6 } },
 };
 
 /** Who is in the game from the first order (návrh kap. 6); more animals arrive with the shop. */

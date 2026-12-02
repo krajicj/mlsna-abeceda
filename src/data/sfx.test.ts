@@ -19,8 +19,9 @@ describe('manifest of sound effects', () => {
     // Every entry is a paid request to ElevenLabs; the number is here so adding one is a conscious
     // edit and not a surprise on the bill (the same guard as the voice manifest). +4 in STEP-15:
     // the frog has a voice of her own and the shop has two sounds (used by the shelf in STEP-16);
-    // +1 in STEP-16 for the radio that plays when the child taps it.
-    expect(SFX).toHaveLength(20);
+    // +1 in STEP-16 for the radio that plays when the child taps it, +8 in STEP-33 (hello and yum of the
+    // four new animals), +2 in STEP-35 (the bark and the bubbling).
+    expect(SFX).toHaveLength(30);
   });
 
   it('has unique ids usable as file names', () => {
